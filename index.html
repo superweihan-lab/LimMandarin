@@ -150,6 +150,20 @@
       color: #ffffff;
       border-color: #0f172a;
     }
+
+    /* 首屏艺术书法主标题（大气清晰 + 手机端流式防撑爆） */
+    .hero-art-title {
+      font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+      font-weight: 400;
+      font-size: clamp(44px, 11vw, 76px);
+      line-height: 1.15;
+      letter-spacing: 0.1em;
+      display: block;
+      background: linear-gradient(135deg, #0f172a 0%, #78350f 68%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-heiti antialiased selection:bg-amber-200">
@@ -214,12 +228,13 @@
         </div>
         
         <h1 class="hero-main-title text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-snug">
-          华文教学<br>中小学补习
+          <span class="hero-art-title">华文教学</span>
+          <span class="block mt-1">中小学补习</span>
           <span class="hero-sub-title text-amber-600 block mt-2 text-lg sm:text-2xl font-bold">让每一次下笔与思辨都有底气</span>
         </h1>
         
         <p class="text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          华小、国中、华中最新考制 · 全方位思维升华
+          华小、国中、华中 &amp; 独中 最新考制 · 全方位思维升华
         </p>
 
         <div id="hero-buttons-container" class="pt-2 flex flex-wrap gap-3 justify-center items-center">
@@ -1300,28 +1315,56 @@
 
         <div id="faq-container" class="space-y-4">
           <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
-            
+            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <i class="fas fa-users text-amber-500"></i>
+              <span>大班与中班有什么区别？</span>
+            </h4>
+            <div class="text-slate-600 text-sm mt-3 leading-relaxed pl-6 space-y-3">
+              <p>两班教学大纲完全一致，且皆由林老师亲自执教，主要区别在于班级人数、时长、学费及教学节奏：</p>
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+                  <div class="font-bold text-slate-900">✅ 大班</div>
+                  <p class="text-xs sm:text-sm">1. 人数：36人或以上</p>
+                  <p class="text-xs sm:text-sm">2. 时长：每堂 1小时15分钟</p>
+                  <p class="text-xs sm:text-sm">3. 学费：<strong class="text-amber-700">RM 60 / 月</strong></p>
+                  <p class="text-xs sm:text-sm">4. 模式：讲授型、节奏紧凑，适合自主学习能力强的学生</p>
+                </div>
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1.5">
+                  <div class="font-bold text-slate-900">✅ 中小班</div>
+                  <p class="text-xs sm:text-sm">1. 人数：35人或以下</p>
+                  <p class="text-xs sm:text-sm">2. 时长：每堂 1小时30分钟</p>
+                  <p class="text-xs sm:text-sm">3. 学费：<strong class="text-amber-700">RM 80 / 月</strong></p>
+                  <p class="text-xs sm:text-sm">4. 模式：互动型、讨论更多、兼顾每位学生的关注度更高</p>
+                </div>
+              </div>
+              <p class="text-slate-700 font-medium">欢迎依据孩子的作息与学习节奏，选择最合适的时间段！😊</p>
+            </div>
+          </div>
+
+          <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
             <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
               <i class="far fa-calendar-times text-amber-500"></i>
               <span>学生因校务或生病请假，可以补课吗？</span>
             </h4>
-            <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">Zoom 线上课堂配备课堂回放后台。</p>
+            <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">可以，Zoom 线上课堂配备课堂回放后台。</p>
           </div>
-        <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
-        
-        <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
-          <i class="far fa-question-circle text-amber-500"></i>
-          <span>课件如何索取？</span>
-        </h4>
-        <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">上课信息 &amp; 课件链接会在报名 &amp; 加进群后发出。课件可以下载 &amp; 打印。不方便打印者，亦可线上看。</p>
-      </div><div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
-        
-        <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
-          <i class="far fa-question-circle text-amber-500"></i>
-          <span>有试课吗？每个科目都有两堂试课机会（一周一堂）</span>
-        </h4>
-        <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">觉得适合才正式，对双方都好。</p>
-      </div></div>
+
+          <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
+            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <i class="far fa-question-circle text-amber-500"></i>
+              <span>报名后，课件如何索取？</span>
+            </h4>
+            <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">上课信息 &amp; 课件链接会在报名 &amp; 加进群后发出。课件可以下载 &amp; 打印。不方便打印者，亦可线上看。</p>
+          </div>
+
+          <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
+            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <i class="far fa-question-circle text-amber-500"></i>
+              <span>有得试课吗？</span>
+            </h4>
+            <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">有，填了报名表格后，每个科目都有两堂试课机会（一周一堂）。觉得适合才正式，对双方都好。</p>
+          </div>
+        </div>
       </div>
     </section><section class="py-8 max-w-4xl mx-auto px-4 text-center">
             
