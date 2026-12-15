@@ -163,6 +163,37 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+
+    /* 常见问题序号对齐锁（防止手机端换行跑位或挤压变形） */
+    .faq-q-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+    .faq-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 9999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .faq-answer-body {
+      padding-left: 34px;
+    }
+    @media (max-width: 640px) {
+      .faq-answer-body {
+        padding-left: 0;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-heiti antialiased selection:bg-amber-200">
@@ -409,7 +440,7 @@
           </div>
           <div>
             <div class="text-2xl sm:text-3xl font-black text-amber-600 tracking-tight mb-2">高中</div>
-            <h3 class="text-lg font-bold text-slate-900">国高中华文 &amp; 英文 &amp; 生物 Biology Form 4 - 5</h3>
+            <h3 class="text-lg font-bold text-slate-900">国高中华文 &amp; 英文 &amp; 生物</h3>
             <p class="text-xs text-slate-500 mt-1">全面对标 SPM 最新评卷准则 · 冲刺</p>
             <hr class="my-4 border-slate-100">
             <ul class="space-y-2 text-xs text-slate-600">
@@ -1220,7 +1251,7 @@
         </div>
         <div class="space-y-3 text-left flex-1">
           <div class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">执教老师 · 批改师</div>
-          <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Teacher Ruby 石老师</h3>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Ms Ruby Cheok 石老师</h3>
           <p class="text-amber-700 font-medium text-sm">在校独中华文老师 · 独家作文批改团队核心成员</p>
           <p class="text-slate-600 text-sm leading-relaxed">现任在校独中华文老师，教学与阅卷经验扎实；专注作文精批与润色，从字句规范、文章架构到立意点评层层把关，助力学生笔下生辉。</p>
         </div>
@@ -1257,11 +1288,11 @@
 
         <div id="faq-container" class="space-y-4">
           <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
-            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2.5">
-              <span class="inline-flex items-center justify-center rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0" style="width:24px;height:24px;">1</span>
+            <h4 class="font-bold text-slate-900 text-base faq-q-row">
+              <span class="faq-num-badge">1</span>
               <span>初中华文的大班与中班有什么区别？（F1 &amp; F3 有而已）</span>
             </h4>
-            <div class="text-slate-600 text-sm mt-3 leading-relaxed pl-6 space-y-3">
+            <div class="text-slate-600 text-sm mt-3 leading-relaxed faq-answer-body space-y-3">
               <p>两班教学大纲完全一致，且皆由林老师亲自执教，主要区别在于班级人数、时长、学费及教学节奏：</p>
               <div class="grid sm:grid-cols-2 gap-3 pt-1">
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
@@ -1283,27 +1314,27 @@
           </div>
 
           <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
-            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2.5">
-              <span class="inline-flex items-center justify-center rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0" style="width:24px;height:24px;">2</span>
+            <h4 class="font-bold text-slate-900 text-base faq-q-row">
+              <span class="faq-num-badge">2</span>
               <span>学生因校务或生病请假，可以补课吗？</span>
             </h4>
-            <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">可以，Zoom 线上课堂配备课堂回放后台。</p>
+            <p class="text-slate-600 text-sm mt-3 leading-relaxed faq-answer-body">可以，Zoom 线上课堂配备课堂回放后台。</p>
           </div>
 
           <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
-            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2.5">
-              <span class="inline-flex items-center justify-center rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0" style="width:24px;height:24px;">3</span>
+            <h4 class="font-bold text-slate-900 text-base faq-q-row">
+              <span class="faq-num-badge">3</span>
               <span>报名后，课件如何索取？</span>
             </h4>
-            <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">上课信息 &amp; 课件链接会在报名 &amp; 加进群后发出。课件可以下载 &amp; 打印。不方便打印者，亦可线上看。</p>
+            <p class="text-slate-600 text-sm mt-3 leading-relaxed faq-answer-body">上课信息 &amp; 课件链接会在报名 &amp; 加进群后发出。课件可以下载 &amp; 打印。不方便打印者，亦可线上看。</p>
           </div>
 
           <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
-            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2.5">
-              <span class="inline-flex items-center justify-center rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0" style="width:24px;height:24px;">4</span>
+            <h4 class="font-bold text-slate-900 text-base faq-q-row">
+              <span class="faq-num-badge">4</span>
               <span>有得试课吗？</span>
             </h4>
-            <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">有，填了报名表格后，每个科目都有两堂试课机会（一周一堂）。觉得适合才正式，对双方都好。</p>
+            <p class="text-slate-600 text-sm mt-3 leading-relaxed faq-answer-body">有，填了报名表格后，每个科目都有两堂试课机会（一周一堂）。觉得适合才正式，对双方都好。</p>
           </div>
         </div>
       </div>
@@ -1456,7 +1487,7 @@
       '咨询初中华文排期': 'Enquire Lower Sec Schedule',
       '旗舰领航': 'FLAGSHIP',
       'SPM 冲刺': 'SPM Intensive',
-      '国高中华文 & 英文 & 生物 Biology Form 4 - 5': 'Upper Sec Chinese, English & Biology (F4–F5)',
+      '国高中华文 & 英文 & 生物': 'Upper Sec Chinese, English & Biology (F4–F5)',
       '全面对标 SPM 最新评卷准则 · 冲刺': 'Aligned with the latest SPM marking rubric for top grades',
       '应用文：格式、详情、规范': 'Practical Writing: Format & Precision',
       '命题作文：思辨模型与立意': 'Essay Writing: Critical Thinking & Depth',
@@ -1551,8 +1582,8 @@
       '韩国大学工程系在读 · SPM 全 A 优秀生': 'Engineering Undergraduate (Korea) · Straight-A SPM Scorer',
       'SPM 全 A 优秀生，现就读于韩国大学工程系，热爱科学，善于用清晰逻辑带领学生轻松掌握理科思维。': 'Straight-A SPM scholar currently pursuing Engineering in South Korea; passionate about Science and teaching through clear logical thinking.',
       '执教老师 · 批改师': 'Teacher · Essay Marker',
-      '石老师': 'Teacher Ruby',
-      'Teacher Ruby 石老师': 'Teacher Ruby',
+      '石老师': 'Ms Ruby Cheok',
+      'Ms Ruby Cheok 石老师': 'Ms Ruby Cheok',
       '在校独中华文老师 · 独家作文批改团队核心成员': 'CIS School Chinese Teacher · Core Essay Marking Team',
       '现任在校独中华文老师，教学与阅卷经验扎实；专注作文精批与润色，从字句规范、文章架构到立意点评层层把关，助力学生笔下生辉。': 'Current Chinese Independent School teacher with strong marking expertise, refining student essays across expression, structure, and depth.',
       '执教老师 · 华文专精': 'Teacher · Chinese Specialist',
