@@ -173,13 +173,13 @@
     <!-- 1. 顶部导航栏 -->
     <header class="bg-white/95 shadow-sm border-b border-slate-100 sticky z-40 top-0">
       <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 mobile-safe-flex">
-        <div class="flex items-center gap-2.5 flex-nowrap shrink-0 overflow-hidden">
+        <div class="flex items-center flex-nowrap shrink-0 overflow-hidden" style="gap: 12px;">
           <div class="rounded-lg overflow-hidden flex items-center justify-center bg-slate-100 border border-slate-200 shrink-0" style="height: 42px; width: 42px;">
             <img id="site-logo" src="images/logo.jpg" data-img-base="images/logo" alt="Logo" class="max-h-full max-w-full object-contain" onerror="handleImgFallback(this)">
           </div>
 
           <div class="flex flex-col justify-center shrink-0" style="gap: 2px;">
-            <span class="brand-title font-bold tracking-tight text-slate-900" style="font-size: 17px; line-height: 1.2;">林老师华文补习中心</span>
+            <span class="brand-title font-bold tracking-tight text-slate-900" style="font-size: 17px; line-height: 1.2;">林老师华文补习</span>
             <span class="brand-subtag text-amber-700 font-semibold" style="font-size: 11px; line-height: 1.2; white-space: nowrap;">Lim Mandarin Academy (LMA)</span>
           </div>
         </div>
@@ -506,7 +506,7 @@
               <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语理解</td><td class="p-3 sm:p-4 text-center">周二 Tue 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">黄老师</td></tr>
               <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>科学</td><td class="p-3 sm:p-4 text-center">周三 Wed 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
               <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语作文</td><td class="p-3 sm:p-4 text-center">周四 Thurs 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">黄老师</td></tr>
-              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>历史</td><td class="p-3 sm:p-4 text-center">周五 Fri 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">常规班</td></tr>
+              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>历史</td><td class="p-3 sm:p-4 text-center">周五 Fri 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
 
               <!-- 独中初一 Junior 1 (1班) -->
               <tr data-group="j1" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #fef3c7; text-align: center;">独中初一 Junior 1<br>华文</td><td class="p-3 sm:p-4 text-center">周六 Sat 6:30-8:00PM</td><td class="p-3 sm:p-4 text-center">石老师</td></tr>
@@ -1214,7 +1214,7 @@
         </div>
         <div class="space-y-3 text-left flex-1">
           <div class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">执教老师 · 批改师</div>
-          <h3 class="text-xl sm:text-2xl font-bold text-slate-900">石老师</h3>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Teacher Ruby 石老师</h3>
           <p class="text-amber-700 font-medium text-sm">在校独中华文老师 · 独家作文批改团队核心成员</p>
           <p class="text-slate-600 text-sm leading-relaxed">现任在校独中华文老师，教学与阅卷经验扎实；专注作文精批与润色，从字句规范、文章架构到立意点评层层把关，助力学生笔下生辉。</p>
         </div>
@@ -1389,7 +1389,7 @@
     // 一键中英文整站切换引擎（零依赖、无损还原、记住偏好）
     window.currentLang = 'zh';
     const ZH_EN_MAP = {
-      '林老师华文补习中心': 'Lim Mandarin Academy',
+      '林老师华文补习': 'Lim Mandarin Academy',
       '课程体系': 'Courses',
       '时间表': 'Timetable',
       '师资团队': 'Teachers',
@@ -1538,7 +1538,8 @@
       '韩国大学工程系在读 · SPM 全 A 优秀生': 'Engineering Undergraduate (Korea) · Straight-A SPM Scorer',
       'SPM 全 A 优秀生，现就读于韩国大学工程系，热爱科学，善于用清晰逻辑带领学生轻松掌握理科思维。': 'Straight-A SPM scholar currently pursuing Engineering in South Korea; passionate about Science and teaching through clear logical thinking.',
       '执教老师 · 批改师': 'Teacher · Essay Marker',
-      '石老师': 'Teacher Shi',
+      '石老师': 'Teacher Ruby',
+      'Teacher Ruby 石老师': 'Teacher Ruby',
       '在校独中华文老师 · 独家作文批改团队核心成员': 'CIS School Chinese Teacher · Core Essay Marking Team',
       '现任在校独中华文老师，教学与阅卷经验扎实；专注作文精批与润色，从字句规范、文章架构到立意点评层层把关，助力学生笔下生辉。': 'Current Chinese Independent School teacher with strong marking expertise, refining student essays across expression, structure, and depth.',
       '执教老师 · 华文专精': 'Teacher · Chinese Specialist',
