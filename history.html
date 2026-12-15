@@ -50,7 +50,7 @@
       font-size: 11px; font-weight: 600; color: #b45309; line-height: 1.2; white-space: nowrap;
     }
     .desktop-nav {
-      display: none; align-items: center; gap: 20px; font-size: 14px; font-weight: 500; color: #475569;
+      display: none; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; color: #475569;
     }
     .desktop-nav a { white-space: nowrap; transition: color 0.15s; }
     .desktop-nav a:hover, .desktop-nav a.nav-active { color: #d97706; font-weight: 700; }
@@ -98,9 +98,9 @@
       width: 8px; height: 8px; border-radius: 9999px; background: #f59e0b;
     }
     .page-title {
-      font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
-      font-size: clamp(36px, 9vw, 60px); font-weight: 400; letter-spacing: 0.12em;
-      background: linear-gradient(135deg, #0f172a 0%, #78350f 70%, #b45309 100%);
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(34px, 8.5vw, 56px); font-weight: 900; letter-spacing: 0.14em;
+      background: linear-gradient(135deg, #0f172a 0%, #78350f 65%, #b45309 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
       line-height: 1.25;
     }
@@ -192,10 +192,12 @@
       </a>
 
       <nav class="desktop-nav">
-        <a href="index.html">首页</a>
+        <a href="index.html">官网首页</a>
         <a href="index.html#courses-section">课程体系</a>
-        <a href="index.html#timetable-section">时间表</a>
+        <a href="index.html#timetable-section">上课时间</a>
         <a href="index.html#teacher-section">师资团队</a>
+        <a href="index.html#google-reviews-section">真实口碑</a>
+        <a href="index.html#faq-section">常见问答</a>
         <a href="resources.html">学习资料</a>
         <a href="history.html" class="nav-active">华教历史</a>
       </nav>
@@ -212,10 +214,12 @@
     </div>
 
     <div id="mobile-dropdown-menu" class="mobile-menu">
-      <a href="index.html">🏠 首页</a>
+      <a href="index.html">🏠 官网首页</a>
       <a href="index.html#courses-section">📚 课程体系</a>
-      <a href="index.html#timetable-section">📅 时间表</a>
+      <a href="index.html#timetable-section">📅 上课时间</a>
       <a href="index.html#teacher-section">👨‍🏫 师资团队</a>
+      <a href="index.html#google-reviews-section">⭐ 真实口碑</a>
+      <a href="index.html#faq-section">❓ 常见问答</a>
       <a href="resources.html">📂 学习资料</a>
       <a href="history.html" class="nav-active">📜 华教历史</a>
     </div>
@@ -310,19 +314,23 @@
     window.currentLang = 'zh';
     const ZH_EN_MAP = {
       '林老师华文补习': 'Lim Mandarin Academy',
-      '首页': 'Home',
+      '官网首页': 'Home',
       '课程体系': 'Courses',
-      '时间表': 'Timetable',
+      '上课时间': 'Timetable',
       '师资团队': 'Teachers',
+      '真实口碑': 'Reviews',
+      '常见问答': 'FAQ',
       '学习资料': 'Resources',
-      '华教历史': 'Chinese Ed History',
+      '华教历史': 'Chinese Ed',
       '报名': 'Enrol',
-      '🏠 首页': '🏠 Home',
+      '🏠 官网首页': '🏠 Home',
       '📚 课程体系': '📚 Courses',
-      '📅 时间表': '📅 Timetable',
+      '📅 上课时间': '📅 Timetable',
       '👨‍🏫 师资团队': '👨‍🏫 Teachers',
+      '⭐ 真实口碑': '⭐ Reviews',
+      '❓ 常见问答': '❓ FAQ',
       '📂 学习资料': '📂 Resources',
-      '📜 华教历史': '📜 Chinese Ed History',
+      '📜 华教历史': '📜 Chinese Ed',
       '专题整理中 · 敬请期待': 'In Progress · Coming Soon',
       '马来西亚华教历史': 'History of Chinese Education in Malaysia',
       '“薪火相传，弦歌不辍。”': '“Passing the Torch, Keeping Our Heritage Alive.”',

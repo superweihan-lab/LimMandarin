@@ -150,15 +150,15 @@
       border-color: #0f172a;
     }
 
-    /* 首屏艺术主标题（站酷小薇体 · 端庄雅致且大气清晰 + 手机端流式防撑爆） */
+    /* 首屏艺术主标题（思源宋体特粗 · 端庄磅礴大气 + 手机端流式防撑爆） */
     .hero-art-title {
-      font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
-      font-weight: 400;
-      font-size: clamp(46px, 11.5vw, 76px);
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      font-size: clamp(42px, 10.5vw, 68px);
       line-height: 1.2;
       letter-spacing: 0.14em;
       display: block;
-      background: linear-gradient(135deg, #0f172a 0%, #78350f 65%, #d97706 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #78350f 65%, #b45309 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -184,11 +184,13 @@
           </div>
         </div>
         
-        <div class="hidden md:flex space-x-5 lg:space-x-6 text-sm font-medium text-slate-600 shrink-0">
+        <div class="hidden md:flex items-center font-medium text-slate-600 shrink-0" style="gap: 14px; font-size: 13px;">
+          <a href="index.html" class="nav-link-item text-amber-600 font-bold transition">官网首页</a>
           <a href="#courses-section" class="nav-link-item hover:text-amber-600 transition">课程体系</a>
-          <a href="#timetable-section" class="nav-link-item hover:text-amber-600 transition">时间表</a>
+          <a href="#timetable-section" class="nav-link-item hover:text-amber-600 transition">上课时间</a>
           <a href="#teacher-section" class="nav-link-item hover:text-amber-600 transition">师资团队</a>
           <a href="#google-reviews-section" class="nav-link-item hover:text-amber-600 transition">真实口碑</a>
+          <a href="#faq-section" class="nav-link-item hover:text-amber-600 transition">常见问答</a>
           <a href="resources.html" class="nav-link-item hover:text-amber-600 transition">学习资料</a>
           <a href="history.html" class="nav-link-item hover:text-amber-600 transition">华教历史</a>
         </div>
@@ -206,13 +208,14 @@
       </div>
 
       <div id="mobile-dropdown-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 text-sm font-medium text-slate-700 shadow-lg">
+        <a href="index.html" onclick="toggleMobileMenu()" class="block py-1.5 text-amber-600 font-bold">🏠 官网首页</a>
         <a href="#courses-section" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-600">📚 课程体系</a>
-        <a href="#timetable-section" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-600">📅 时间表</a>
+        <a href="#timetable-section" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-600">📅 上课时间</a>
         <a href="#teacher-section" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-600">👨‍🏫 师资团队</a>
         <a href="#google-reviews-section" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-600">⭐ 真实口碑</a>
         <a href="#faq-section" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-600">❓ 常见问答</a>
-        <a href="resources.html" class="block py-1.5 hover:text-amber-600 font-semibold text-amber-700">📂 学习资料</a>
-        <a href="history.html" class="block py-1.5 hover:text-amber-600 font-semibold text-amber-700">📜 华教历史</a>
+        <a href="resources.html" class="block py-1.5 hover:text-amber-600">📂 学习资料</a>
+        <a href="history.html" class="block py-1.5 hover:text-amber-600">📜 华教历史</a>
       </div>
     </header>
 
@@ -1393,21 +1396,24 @@
     window.currentLang = 'zh';
     const ZH_EN_MAP = {
       '林老师华文补习': 'Lim Mandarin Academy',
+      '官网首页': 'Home',
       '课程体系': 'Courses',
+      '上课时间': 'Timetable',
       '时间表': 'Timetable',
       '师资团队': 'Teachers',
       '真实口碑': 'Reviews',
       '常见问答': 'FAQ',
       '学习资料': 'Resources',
-      '华教历史': 'Chinese Ed History',
+      '华教历史': 'Chinese Ed',
       '报名': 'Enrol',
+      '🏠 官网首页': '🏠 Home',
       '📚 课程体系': '📚 Courses',
-      '📅 时间表': '📅 Timetable',
+      '📅 上课时间': '📅 Timetable',
       '👨‍🏫 师资团队': '👨‍🏫 Teachers',
       '⭐ 真实口碑': '⭐ Reviews',
       '❓ 常见问答': '❓ FAQ',
       '📂 学习资料': '📂 Resources',
-      '📜 华教历史': '📜 Chinese Ed History',
+      '📜 华教历史': '📜 Chinese Ed',
       '全线上课程': '100% Online Classes',
       '华文教学': 'Chinese Tuition',
       '中小学补习': 'Primary & Secondary Academy',
