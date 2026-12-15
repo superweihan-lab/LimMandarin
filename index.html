@@ -269,9 +269,9 @@
             </div>
           </div>
         </div>
-        <div id="exclusive-detail-panel" class="hidden relative z-10 mt-5 pt-4 border-t border-white/30 text-left space-y-2">
+        <div id="exclusive-detail-panel" class="hidden relative z-10 text-left space-y-2" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.35);">
           <p class="text-xs sm:text-sm leading-relaxed" style="color: rgba(255, 255, 255, 0.96);">基础纠错、文从字顺、内容思想、整体架构、文评建议 &nbsp;|&nbsp; 给文字把脉，让字句有温度</p>
-          <p class="text-xs sm:text-sm leading-relaxed font-semibold" style="color: #fffbeb;">✦ 每一篇学生的作文均由一至二位华文老师细致审批，双层把关、逐句润色，确保批改既有深度又有温度。</p>
+          <p class="text-xs sm:text-sm leading-relaxed font-semibold" style="color: #fffbeb;">✦ 学生作文由一至二位华文老师细致审批、把关</p>
         </div>
       </div>
     </section>
@@ -482,7 +482,7 @@
         <div id="timetable-filters" class="flex flex-wrap justify-center gap-2 mb-6">
           <button onclick="filterTimetable('all', this)" class="filter-pill-btn active">全部 (24)</button>
           <button onclick="filterTimetable('std6', this)" class="filter-pill-btn">📘 六年级 (4)</button>
-          <button onclick="filterTimetable('j1', this)" class="filter-pill-btn">📘 独中</button>
+          <button onclick="filterTimetable('j1', this)" class="filter-pill-btn">📘 独中 (1)</button>
           <button onclick="filterTimetable('lower', this)" class="filter-pill-btn">📘 国中 F1-F3 (10)</button>
           <button onclick="filterTimetable('upper', this)" class="filter-pill-btn">📘 高中 F4 &amp; F5 (9)</button>
         </div>
@@ -503,44 +503,44 @@
             </thead>
             <tbody id="schedule-body" class="divide-y divide-slate-100 text-slate-700">
               <!-- 六年级 Std 6 (4班) -->
-              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语理解</td><td class="p-3 sm:p-4 text-center">Tue 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">黄老师</td></tr>
-              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>科学</td><td class="p-3 sm:p-4 text-center">Wed 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语作文</td><td class="p-3 sm:p-4 text-center">Thurs 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">黄老师</td></tr>
-              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>历史</td><td class="p-3 sm:p-4 text-center">Fri 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">常规班</td></tr>
+              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语理解</td><td class="p-3 sm:p-4 text-center">周二 Tue 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">黄老师</td></tr>
+              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>科学</td><td class="p-3 sm:p-4 text-center">周三 Wed 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语作文</td><td class="p-3 sm:p-4 text-center">周四 Thurs 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">黄老师</td></tr>
+              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>历史</td><td class="p-3 sm:p-4 text-center">周五 Fri 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">常规班</td></tr>
 
               <!-- 独中初一 Junior 1 (1班) -->
-              <tr data-group="j1" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #fef3c7; text-align: center;">独中初一 Junior 1<br>华文</td><td class="p-3 sm:p-4 text-center">Sat 6:30-8:00PM</td><td class="p-3 sm:p-4 text-center">独中班</td></tr>
+              <tr data-group="j1" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #fef3c7; text-align: center;">独中初一 Junior 1<br>华文</td><td class="p-3 sm:p-4 text-center">周六 Sat 6:30-8:00PM</td><td class="p-3 sm:p-4 text-center">石老师</td></tr>
 
               <!-- 国中 Form 1 中一 (4班) -->
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">Tue 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">常规班</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>华文中班</td><td class="p-3 sm:p-4 text-center">Thurs 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>科学 Sci</td><td class="p-3 sm:p-4 text-center">Fri 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">俞老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>华文大班</td><td class="p-3 sm:p-4 text-center">Sat 6:00-7:15PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">周二 Tue 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>华文中班</td><td class="p-3 sm:p-4 text-center">周四 Thurs 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>科学 Sci</td><td class="p-3 sm:p-4 text-center">周五 Fri 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">俞老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>华文大班</td><td class="p-3 sm:p-4 text-center">周六 Sat 6:00-7:15PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
 
               <!-- 国中 Form 2 中二 (3班) -->
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>华文 BC</td><td class="p-3 sm:p-4 text-center">Mon 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">常规班</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">Thurs 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">常规班</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>华文 BC</td><td class="p-3 sm:p-4 text-center">Fri 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>华文 BC</td><td class="p-3 sm:p-4 text-center">周一 Mon 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">陈老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">周四 Thurs 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>华文 BC</td><td class="p-3 sm:p-4 text-center">周五 Fri 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
 
               <!-- 国中 Form 3 中三 (3班) -->
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>华文大班</td><td class="p-3 sm:p-4 text-center">Mon 6:00-7:15PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>华文中班</td><td class="p-3 sm:p-4 text-center">Thurs 7:00-8:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">Fri 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">常规班</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>华文大班</td><td class="p-3 sm:p-4 text-center">周一 Mon 6:00-7:15PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>华文中班</td><td class="p-3 sm:p-4 text-center">周四 Thurs 7:00-8:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">周五 Fri 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
 
               <!-- 高中 华文 BC F4 & F5 (5班) -->
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">Mon 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">Wed 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">Thurs 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">常规班</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">Fri 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">王老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">Sat 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周一 Mon 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周三 Wed 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周四 Thurs 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">王老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周五 Fri 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">王老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周六 Sat 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
 
               <!-- 高中 英文 Eng F4 & F5 (2班) -->
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">高中 F4 &amp; F5<br>英文 English</td><td class="p-3 sm:p-4 text-center">Mon 8:15-9:45PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">高中 F4 &amp; F5<br>英文 English</td><td class="p-3 sm:p-4 text-center">Wed 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">高中 F4 &amp; F5<br>英文 English</td><td class="p-3 sm:p-4 text-center">周一 Mon 8:15-9:45PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">高中 F4 &amp; F5<br>英文 English</td><td class="p-3 sm:p-4 text-center">周三 Wed 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
 
               <!-- 高中 生物 Biology (2班) -->
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F5<br>生物 Biology</td><td class="p-3 sm:p-4 text-center">Mon 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4<br>生物 Biology</td><td class="p-3 sm:p-4 text-center">Tue 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F5<br>生物 Biology</td><td class="p-3 sm:p-4 text-center">周一 Mon 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4<br>生物 Biology</td><td class="p-3 sm:p-4 text-center">周二 Tue 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
             </tbody>
           </table>
         </div>
@@ -1413,7 +1413,7 @@
       '点击查看批改详情': 'Click to view marking details',
       '点击收起详情': 'Click to collapse',
       '基础纠错、文从字顺、内容思想、整体架构、文评建议 \u00a0|\u00a0 给文字把脉，让字句有温度': 'Grammar & accuracy, fluency, depth of ideas, structure, and personalised feedback | Bringing clarity and warmth to every essay.',
-      '✦ 每一篇学生的作文均由一至二位华文老师细致审批，双层把关、逐句润色，确保批改既有深度又有温度。': '✦ Every student essay is carefully marked by 1 to 2 dedicated Chinese teachers—line-by-line polishing with depth and care.',
+      '✦ 学生作文由一至二位华文老师细致审批、把关': '✦ Every student essay is carefully marked and reviewed by 1 to 2 Chinese teachers.',
       '教学坚实成就': 'Our Proven Track Record',
       '培养学生总数': 'Students Mentored',
       '优秀教师阵容': 'Dedicated Teachers',
@@ -1460,7 +1460,7 @@
       '全线上课堂 · 24 班': '100% Online Classes · 24 Classes',
       '全部 (24)': 'All (24)',
       '📘 六年级 (4)': '📘 Std 6 (4)',
-      '📘 独中': '📘 CIS',
+      '📘 独中 (1)': '📘 CIS (1)',
       '📘 国中 F1-F3 (10)': '📘 Form 1–3 (10)',
       '📘 高中 F4 & F5 (9)': '📘 Form 4–5 (9)',
       '课程项目': 'Subject / Level',
@@ -1492,6 +1492,7 @@
       '王老师': 'Ms Wong',
       '魏老师': 'Ms Gui',
       '俞老师': 'Ms Ee',
+      '陈老师': 'Ms Tan',
       '常规班': 'Regular Class',
       '独中班': 'CIS Class',
       'Google 用户的五星真实好评': '5-Star Verified Google Reviews',
@@ -1610,6 +1611,14 @@
         } else {
           item.node.nodeValue = item.raw;
         }
+      });
+
+      const scheduleNodes = [];
+      document.querySelectorAll('#schedule-body td:nth-child(2)').forEach(td => {
+        if (!td.getAttribute('data-zh-time')) td.setAttribute('data-zh-time', td.textContent);
+        td.textContent = lang === 'en'
+          ? td.getAttribute('data-zh-time').replace(/^周[一二三四五六日]\s+/, '')
+          : td.getAttribute('data-zh-time');
       });
 
       const labelEl = document.getElementById('lang-toggle-label');
