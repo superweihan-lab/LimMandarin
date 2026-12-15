@@ -26,8 +26,8 @@
       word-break: keep-all !important;
     }
     @media (max-width: 640px) {
-      .brand-title { font-size: 16px !important; line-height: 1.2 !important; }
-      .brand-subtag { font-size: 9px !important; padding: 2px 4px !important; white-space: nowrap !important; }
+      .brand-title { font-size: clamp(13.5px, 3.7vw, 16px) !important; line-height: 1.2 !important; }
+      .brand-subtag { font-size: 9.5px !important; line-height: 1.2 !important; white-space: nowrap !important; }
       .hero-main-title { font-size: clamp(22px, 6vw, 28px) !important; line-height: 1.3 !important; }
       .hero-sub-title { font-size: clamp(16px, 4.6vw, 22px) !important; }
       .mobile-safe-flex { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -173,17 +173,14 @@
     <!-- 1. 顶部导航栏 -->
     <header class="bg-white/95 shadow-sm border-b border-slate-100 sticky z-40 top-0">
       <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 mobile-safe-flex">
-        <div class="flex items-center space-x-2 sm:space-x-3 flex-nowrap shrink-0 overflow-hidden">
-          <div class="flex items-center gap-1.5 shrink-0">
-            <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-lg overflow-hidden flex items-center justify-center bg-slate-100 border border-slate-200 shrink-0">
-              <img id="site-logo" src="images/logo.jpg" data-img-base="images/logo" alt="Logo" class="max-h-full max-w-full object-contain" onerror="handleImgFallback(this)">
-            </div>
-            
+        <div class="flex items-center gap-2.5 flex-nowrap shrink-0 overflow-hidden">
+          <div class="rounded-lg overflow-hidden flex items-center justify-center bg-slate-100 border border-slate-200 shrink-0" style="height: 42px; width: 42px;">
+            <img id="site-logo" src="images/logo.jpg" data-img-base="images/logo" alt="Logo" class="max-h-full max-w-full object-contain" onerror="handleImgFallback(this)">
           </div>
 
-          <div class="flex items-center space-x-1 sm:space-x-1.5 flex-nowrap shrink-0">
-            <span class="brand-title text-lg sm:text-xl font-bold tracking-tight text-slate-900">华文补习</span>
-            <span class="brand-subtag text-[10px] sm:text-xs bg-amber-100 text-amber-800 font-semibold px-1.5 sm:px-2 py-0.5 rounded">Lim Mandarin Academy</span>
+          <div class="flex flex-col justify-center shrink-0" style="gap: 2px;">
+            <span class="brand-title font-bold tracking-tight text-slate-900" style="font-size: 17px; line-height: 1.2;">林老师华文补习中心</span>
+            <span class="brand-subtag text-amber-700 font-semibold" style="font-size: 11px; line-height: 1.2; white-space: nowrap;">Lim Mandarin Academy (LMA)</span>
           </div>
         </div>
         
@@ -198,7 +195,7 @@
         <div class="flex items-center gap-2 shrink-0">
           <a href="https://wa.me/60146023321?text=你好，我想咨询2027年LMA全线上课程详情" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium shadow-sm flex items-center gap-1 sm:gap-2 lock-nowrap">
             <i class="fab fa-whatsapp text-sm sm:text-base"></i>
-            <span>即刻报名</span>
+            <span>报名</span>
           </a>
 
           <button onclick="toggleMobileMenu()" class="md:hidden bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-2 rounded-xl text-sm" title="手机端导航菜单">
@@ -237,19 +234,16 @@
 
         <div id="hero-buttons-container" class="pt-2 flex flex-wrap gap-3 justify-center items-center">
           <div class="relative group inline-block">
-            
-            <a href="#achievement-section" class="inline-block bg-slate-900 hover:bg-slate-800 text-white px-8 py-3 rounded-xl font-medium text-center text-sm lock-nowrap hover-lift">成绩</a>
+            <a href="#achievement-section" class="inline-block bg-slate-900 hover:bg-slate-800 text-white px-8 py-3 rounded-xl font-medium text-center text-sm lock-nowrap shadow-sm hover-lift">成绩</a>
           </div>
 
           <div class="relative group inline-block">
-            
-            <a href="#timetable-section" class="inline-block bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 rounded-xl font-medium text-center text-sm lock-nowrap hover-lift">时间表</a>
+            <a href="#timetable-section" class="inline-block bg-slate-900 hover:bg-slate-800 text-white px-8 py-3 rounded-xl font-medium text-center text-sm lock-nowrap shadow-sm hover-lift">时间表</a>
           </div>
 
           <div class="relative group inline-block">
-            
-            <a href="https://wa.me/60146023321?text=你好林老师，我想咨询2027年课程与学费安排" target="_blank" class="inline-flex items-center gap-2 bg-white border border-slate-300 text-slate-700 px-6 py-3 rounded-xl font-medium text-center text-sm lock-nowrap shadow-sm hover-lift">
-              <i class="fab fa-whatsapp text-emerald-600 text-base"></i>
+            <a href="https://wa.me/60146023321?text=你好林老师，我想咨询2027年课程与学费安排" target="_blank" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 rounded-xl font-medium text-center text-sm lock-nowrap shadow-sm hover-lift">
+              <i class="fab fa-whatsapp text-emerald-400 text-base"></i>
               <span>联系</span>
             </a>
           </div>
@@ -325,41 +319,6 @@
       </div>
     </section>
 
-    <!-- 5. 涵盖对象与考制模块 -->
-    <section class="py-12 bg-white border-b border-slate-100 px-4">
-      
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-8">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Target Audiences &amp; Examinations</p>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">涵盖各校源与关键考制</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center max-w-4xl mx-auto">
-          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover-lift">
-            <div class="mx-auto mb-3 rounded-2xl bg-amber-100/80 text-amber-700 flex items-center justify-center" style="width:48px;height:48px;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
-            </div>
-            <div class="font-bold text-slate-800 text-sm">全校源适配</div>
-            <div class="text-xs text-slate-500 mt-1">SJKC · SMK · SMJK · CIS</div>
-          </div>
-          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover-lift">
-            <div class="mx-auto mb-3 rounded-2xl bg-amber-100/80 text-amber-700 flex items-center justify-center" style="width:48px;height:48px;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-            </div>
-            <div class="font-bold text-slate-800 text-sm">官方应试冲刺</div>
-            <div class="text-xs text-slate-500 mt-1">UASA | PT3 | SPM | UEC</div>
-          </div>
-          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover-lift">
-            <div class="mx-auto mb-3 rounded-2xl bg-amber-100/80 text-amber-700 flex items-center justify-center" style="width:48px;height:48px;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <div class="font-bold text-slate-800 text-sm">班级规模</div>
-            <div class="text-xs text-slate-500 mt-1">中班 · 大班 · 1v1 / 1v2 定制</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 6. 四大核心课程模块 -->
     <section id="courses-section" class="py-16 max-w-6xl mx-auto px-4">
       
@@ -377,8 +336,8 @@
 
         <!-- 模块 2：Form 1 - 3 -->
         <div class="course-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between relative group hover-lift">
-          
           <div>
+            <div class="text-2xl sm:text-3xl font-black text-amber-600 tracking-tight mb-2">小学</div>
             <h3 class="text-lg font-bold text-slate-900">六年级华语 &amp; 科学 &amp; 历史</h3>
             <p class="text-xs text-slate-500 mt-1">稳固基础 · 提前接轨中学语文与思维</p>
             <hr class="my-4 border-slate-100">
@@ -406,8 +365,8 @@
             </a>
           </div>
         </div><div class="course-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between relative group hover-lift">
-          
           <div>
+            <div class="text-2xl sm:text-3xl font-black text-amber-600 tracking-tight mb-2">初中</div>
             <h3 class="text-lg font-bold text-slate-900">国初中华文 &amp; 英文 &amp; 科学 (F1)</h3>
             <p class="text-xs text-slate-500 mt-1">UASA / PT3 考制通关 · 告别死背</p>
             <hr class="my-4 border-slate-100">
@@ -443,9 +402,7 @@
             旗舰领航
           </div>
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg">SPM 冲刺</span>
-            </div>
+            <div class="text-2xl sm:text-3xl font-black text-amber-600 tracking-tight mb-2">高中</div>
             <h3 class="text-lg font-bold text-slate-900">国高中华文 &amp; 英文 &amp; 生物 Biology Form 4 - 5</h3>
             <p class="text-xs text-slate-500 mt-1">全面对标 SPM 最新评卷准则 · 冲刺</p>
             <hr class="my-4 border-slate-100">
@@ -480,8 +437,8 @@
 
         <!-- 模块 4：1v1 教学 -->
         <div class="course-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between relative group hover-lift">
-          
           <div>
+            <div class="text-2xl sm:text-3xl font-black text-amber-600 tracking-tight mb-2">1对1/2</div>
             <h3 class="text-lg font-bold text-slate-900">1v1 针对性教学</h3>
             <p class="text-xs text-slate-500 mt-1">一对一弱项诊断 · 专属进阶教学方案</p>
             <hr class="my-4 border-slate-100">
@@ -525,7 +482,7 @@
         <div id="timetable-filters" class="flex flex-wrap justify-center gap-2 mb-6">
           <button onclick="filterTimetable('all', this)" class="filter-pill-btn active">全部 (24)</button>
           <button onclick="filterTimetable('std6', this)" class="filter-pill-btn">📘 六年级 (4)</button>
-          <button onclick="filterTimetable('j1', this)" class="filter-pill-btn">📘 独中初一 (1)</button>
+          <button onclick="filterTimetable('j1', this)" class="filter-pill-btn">📘 独中</button>
           <button onclick="filterTimetable('lower', this)" class="filter-pill-btn">📘 国中 F1-F3 (10)</button>
           <button onclick="filterTimetable('upper', this)" class="filter-pill-btn">📘 高中 F4 &amp; F5 (9)</button>
         </div>
@@ -1100,45 +1057,7 @@
       </div>
     </section>
 
-    <!-- 8.5 LMA 独家动态 / 新闻报道 (Blog 专栏模块，支持卡片排序) -->
-    <section id="blog-section" class="py-14 max-w-6xl mx-auto px-4">
-      
-      
-
-      <div class="text-center mb-10">
-        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full uppercase tracking-wider">LMA News &amp; Media</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-3">最新动态与报道</h2>
-        <p class="text-slate-500 mt-2 text-sm">记录机构成长足迹、教育心得分享与最新媒体报道。</p>
-
-        
-      </div>
-
-      <div id="blog-cards-grid" class="max-w-4xl mx-auto">
-        <div class="blog-card featured-blog-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm group hover-lift">
-          <div class="featured-blog-media bg-slate-100">
-            <img src="images/news-cover.jpg" data-img-base="images/news-cover" alt="新闻封面" onerror="handleImgFallback(this)" loading="lazy">
-          </div>
-          <div class="p-6 sm:p-8 flex flex-col justify-between flex-1 text-left">
-            <div>
-              <div class="flex items-center justify-between text-xs text-amber-600 font-semibold mb-3">
-                <span class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">重磅资讯</span>
-                <span class="text-slate-400">2026-09-14</span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 leading-snug">LMA 2027 新学年全线上课程正式发布，引领华文教育新标杆</h3>
-              <p class="text-slate-600 text-sm leading-relaxed">新学年全面面向全马中小学生开放线上补习，涵盖华小六年级、初中 UASA 及高中 SPM 冲刺体系。</p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-slate-100">
-              <a href="https://wa.me/60146023321?text=你好，我想了解新闻报道中的课程详情" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 hover:text-amber-700 transition">
-                <span>了解 2027 补习招生详情</span>
-                <i class="fas fa-arrow-right text-xs"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. 学员家长好评与 SPM 报喜墙 (92张完整收录 + 分类筛选 + 点图放大) -->
+    <!-- 8.5 学员家长好评与 SPM 报喜墙 (92张完整收录 + 分类筛选 + 点图放大) -->
     <section id="testimonials-section" class="py-14 max-w-6xl mx-auto px-4">
       <div class="text-center mb-8">
         <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full uppercase tracking-wider">Student &amp; Parent Testimonials</span>
@@ -1162,6 +1081,39 @@
         <div class="mt-6 flex flex-wrap justify-center gap-3">
           <button id="load-more-testimonials-btn" onclick="loadMoreTestimonials()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-6 py-2.5 rounded-full shadow transition flex items-center gap-1.5"></button>
           <button id="show-all-testimonials-btn" onclick="showAllTestimonials()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold px-5 py-2.5 rounded-full transition">展开当前分类全部</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LMA 独家动态 / 新闻报道 -->
+    <section id="blog-section" class="py-14 max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full uppercase tracking-wider">LMA News &amp; Media</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-3">最新动态与报道</h2>
+        <p class="text-slate-500 mt-2 text-sm">记录机构成长足迹、教育心得分享与最新媒体报道。</p>
+      </div>
+
+      <div id="blog-cards-grid" class="max-w-4xl mx-auto">
+        <div class="blog-card featured-blog-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm group hover-lift">
+          <div class="featured-blog-media bg-slate-100">
+            <img src="images/news-cover.jpg" data-img-base="images/news-cover" alt="新闻封面" onerror="handleImgFallback(this)" loading="lazy">
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col justify-between flex-1 text-left">
+            <div>
+              <div class="flex items-center justify-between text-xs text-amber-600 font-semibold mb-3">
+                <span class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">重磅资讯</span>
+                <span class="text-slate-400">2026-09-14</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 leading-snug">LMA 2027 新学年全线上课程正式发布，引领华文教育新标杆</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">新学年全面面向全马中小学生开放线上补习，涵盖华小六年级、初中 UASA 及高中 SPM 冲刺体系。</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <a href="https://wa.me/60146023321?text=你好，我想了解新闻报道中的课程详情" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 hover:text-amber-700 transition">
+                <span>了解 2027 补习招生详情</span>
+                <i class="fas fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1293,7 +1245,6 @@
         <div class="text-center mb-8">
           <span class="text-xs font-semibold bg-white border border-slate-200 text-slate-700 px-3 py-1 rounded-full uppercase tracking-wider">Help Center</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-3">常见问题</h2>
-          <p class="text-slate-500 mt-2 text-sm">透明规范的教务安排，让在线学习毫无后顾之忧。</p>
         </div>
 
         
@@ -1302,24 +1253,24 @@
           <div class="faq-card-item bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative group hover-lift">
             <h4 class="font-bold text-slate-900 text-base flex items-center gap-2.5">
               <span class="inline-flex items-center justify-center rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0" style="width:24px;height:24px;">1</span>
-              <span>初中华文的大班与中班有什么区别？</span>
+              <span>初中华文的大班与中班有什么区别？（F1 &amp; F3 有而已）</span>
             </h4>
             <div class="text-slate-600 text-sm mt-3 leading-relaxed pl-6 space-y-3">
               <p>两班教学大纲完全一致，且皆由林老师亲自执教，主要区别在于班级人数、时长、学费及教学节奏：</p>
               <div class="grid sm:grid-cols-2 gap-3 pt-1">
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
                   <div class="font-bold text-slate-900">① 大班</div>
-                  <p class="text-xs sm:text-sm">1. 人数：36人或以上</p>
-                  <p class="text-xs sm:text-sm">2. 时长：每堂 1小时15分钟</p>
-                  <p class="text-xs sm:text-sm">3. 学费：<a href="https://wa.me/60146023321?text=你好林老师，请问%20F1%20%26%20F3%20(%20大班%20/%20中班%20)%20多少费用？" target="_blank" class="font-bold text-amber-700 hover:text-amber-600 underline">欢迎联系</a></p>
-                  <p class="text-xs sm:text-sm">4. 模式：讲授型、节奏紧凑，适合自主学习能力强的学生</p>
+                  <p class="text-xs sm:text-sm">人数：36人或以上</p>
+                  <p class="text-xs sm:text-sm">时长：每堂 1小时15分钟</p>
+                  <p class="text-xs sm:text-sm">学费：<a href="https://wa.me/60146023321?text=你好林老师，请问%20F1%20%26%20F3%20(%20大班%20/%20中班%20)%20多少费用？" target="_blank" class="font-bold text-amber-700 hover:text-amber-600 underline">欢迎联系</a></p>
+                  <p class="text-xs sm:text-sm">模式：讲授型、节奏紧凑，适合自主学习能力强的学生</p>
                 </div>
                 <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1.5">
                   <div class="font-bold text-slate-900">② 中小班</div>
-                  <p class="text-xs sm:text-sm">1. 人数：35人或以下</p>
-                  <p class="text-xs sm:text-sm">2. 时长：每堂 1小时30分钟</p>
-                  <p class="text-xs sm:text-sm">3. 学费：<a href="https://wa.me/60146023321?text=你好林老师，请问%20F1%20%26%20F3%20(%20大班%20/%20中班%20)%20多少费用？" target="_blank" class="font-bold text-amber-700 hover:text-amber-600 underline">欢迎联系</a></p>
-                  <p class="text-xs sm:text-sm">4. 模式：互动型、讨论更多、兼顾每位学生的关注度更高</p>
+                  <p class="text-xs sm:text-sm">人数：35人或以下</p>
+                  <p class="text-xs sm:text-sm">时长：每堂 1小时30分钟</p>
+                  <p class="text-xs sm:text-sm">学费：<a href="https://wa.me/60146023321?text=你好林老师，请问%20F1%20%26%20F3%20(%20大班%20/%20中班%20)%20多少费用？" target="_blank" class="font-bold text-amber-700 hover:text-amber-600 underline">欢迎联系</a></p>
+                  <p class="text-xs sm:text-sm">模式：互动型、讨论更多、兼顾每位学生的关注度更高</p>
                 </div>
               </div>
             </div>
@@ -1438,13 +1389,13 @@
     // 一键中英文整站切换引擎（零依赖、无损还原、记住偏好）
     window.currentLang = 'zh';
     const ZH_EN_MAP = {
-      '华文补习': 'Mandarin Tuition',
+      '林老师华文补习中心': 'Lim Mandarin Academy',
       '课程体系': 'Courses',
       '时间表': 'Timetable',
       '师资团队': 'Teachers',
       '真实口碑': 'Reviews',
       '常见问答': 'FAQ',
-      '即刻报名': 'Enrol Now',
+      '报名': 'Enrol',
       '📚 课程体系': '📚 Courses',
       '📅 时间表': '📅 Timetable',
       '👨‍🏫 师资团队': '👨‍🏫 Teachers',
@@ -1474,6 +1425,10 @@
       '班级规模': 'Class Formats',
       '中班 · 大班 · 1v1 / 1v2 定制': 'Medium · Large · 1-to-1 / 1-to-2',
       '四大核心': 'Four Core Programmes',
+      '小学': 'Primary',
+      '初中': 'Lower Sec',
+      '高中': 'Upper Sec',
+      '1对1/2': '1-to-1 / 2',
       '六年级华语 & 科学 & 历史': 'Std 6 Chinese, Science & History',
       '稳固基础 · 提前接轨中学语文与思维': 'Strong foundations for a smooth transition to secondary school',
       'UASA 文章理解': 'UASA Reading Comprehension',
@@ -1505,7 +1460,7 @@
       '全线上课堂 · 24 班': '100% Online Classes · 24 Classes',
       '全部 (24)': 'All (24)',
       '📘 六年级 (4)': '📘 Std 6 (4)',
-      '📘 独中初一 (1)': '📘 Junior 1 CIS (1)',
+      '📘 独中': '📘 CIS',
       '📘 国中 F1-F3 (10)': '📘 Form 1–3 (10)',
       '📘 高中 F4 & F5 (9)': '📘 Form 4–5 (9)',
       '课程项目': 'Subject / Level',
@@ -1591,18 +1546,18 @@
       '毕业于新纪元大学汉语国际教育系，华文功底扎实、精通语文教学，充满热忱陪伴学生稳步成长。': 'Graduate in Teaching Chinese to Speakers of Other Languages at New Era University College, dedicated to helping students thrive in Mandarin.',
       '常见问题': 'Frequently Asked Questions',
       '透明规范的教务安排，让在线学习毫无后顾之忧。': 'Clear, transparent policies for worry-free online learning.',
-      '初中华文的大班与中班有什么区别？': 'What is the difference between Lower Sec Large and Small-Medium Chinese classes?',
+      '初中华文的大班与中班有什么区别？（F1 & F3 有而已）': 'What is the difference between Lower Sec Large and Small-Medium Chinese classes? (F1 & F3 only)',
       '两班教学大纲完全一致，且皆由林老师亲自执教，主要区别在于班级人数、时长、学费及教学节奏：': 'Both follow the exact same syllabus and are personally taught by Mr Lim. The key differences are class size, duration, fees, and pace:',
       '① 大班': '① Large Class',
-      '1. 人数：36人或以上': '1. Class Size: 36 students or more',
-      '2. 时长：每堂 1小时15分钟': '2. Duration: 1 hr 15 mins per lesson',
-      '3. 学费：': '3. Tuition Fee: ',
+      '人数：36人或以上': 'Class Size: 36 students or more',
+      '时长：每堂 1小时15分钟': 'Duration: 1 hr 15 mins per lesson',
+      '学费：': 'Tuition Fee: ',
       '欢迎联系': 'Contact Us',
-      '4. 模式：讲授型、节奏紧凑，适合自主学习能力强的学生': '4. Style: Lecture-focused & briskly paced—ideal for independent learners',
+      '模式：讲授型、节奏紧凑，适合自主学习能力强的学生': 'Style: Lecture-focused & briskly paced—ideal for independent learners',
       '② 中小班': '② Small-Medium Class',
-      '1. 人数：35人或以下': '1. Class Size: 35 students or fewer',
-      '2. 时长：每堂 1小时30分钟': '2. Duration: 1 hr 30 mins per lesson',
-      '4. 模式：互动型、讨论更多、兼顾每位学生的关注度更高': '4. Style: Highly interactive with more discussion & individual attention',
+      '人数：35人或以下': 'Class Size: 35 students or fewer',
+      '时长：每堂 1小时30分钟': 'Duration: 1 hr 30 mins per lesson',
+      '模式：互动型、讨论更多、兼顾每位学生的关注度更高': 'Style: Highly interactive with more discussion & individual attention',
       '学生因校务或生病请假，可以补课吗？': 'Can students make up a class if absent due to school events or illness?',
       '可以，Zoom 线上课堂配备课堂回放后台。': 'Yes! All Zoom online lessons include access to our class recording replay portal.',
       '报名后，课件如何索取？': 'How do we receive lesson materials after enrolling?',
