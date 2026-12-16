@@ -434,6 +434,124 @@
     }
     .sys-meta strong { color: #334155; }
 
+    /* School Directory Section (CIS 63 & SMJK 81) */
+    .directory-section {
+      padding: 3rem 0 3.25rem;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .dir-controls {
+      display: flex; flex-direction: column; gap: 12px;
+      align-items: stretch; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 768px) {
+      .dir-controls { flex-direction: row; align-items: center; }
+    }
+    .dir-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .dir-tab {
+      padding: 10px 18px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 700;
+      background: #fff; color: #475569;
+      border: 1px solid #cbd5e1;
+      transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .dir-tab:hover { border-color: #d97706; color: #92400e; }
+    .dir-tab.active {
+      background: #0f172a; color: #fff; border-color: #0f172a;
+      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.3);
+    }
+    .dir-tab .tab-pill {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 9999px;
+      background: rgba(251, 191, 36, 0.2); color: #b45309;
+    }
+    .dir-tab.active .tab-pill {
+      background: #fbbf24; color: #0f172a;
+    }
+    .dir-search-wrap {
+      position: relative; width: 100%; max-width: 300px;
+    }
+    .dir-search-wrap i {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      color: #94a3b8; font-size: 13px; pointer-events: none;
+    }
+    .dir-search {
+      width: 100%; padding: 9px 14px 9px 36px;
+      border-radius: 12px; border: 1px solid #cbd5e1;
+      background: #fff; color: #0f172a; font-size: 13px; font-family: inherit;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .dir-search:focus {
+      border-color: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+    .dir-panel { display: none; }
+    .dir-panel.active { display: block; }
+    .dir-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    }
+    .state-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.06);
+    }
+    .state-card.hidden-state { display: none; }
+    .state-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 10px; margin-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .state-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 15.5px; font-weight: 900; color: #0f172a;
+    }
+    .state-count {
+      font-size: 11.5px; font-weight: 700; color: #92400e;
+      background: #fef3c7; padding: 2px 9px; border-radius: 9999px;
+    }
+    .school-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .school-item {
+      display: flex; align-items: baseline; gap: 10px;
+      padding: 5px 8px; border-radius: 8px;
+      font-size: 13.5px; color: #1e293b;
+      transition: background 0.12s;
+    }
+    .school-item:hover { background: #fffbeb; }
+    .school-item.hidden-item { display: none; }
+    .school-idx {
+      min-width: 24px; text-align: right;
+      font-size: 12px; font-weight: 700; color: #94a3b8;
+      font-variant-numeric: tabular-nums; flex-shrink: 0;
+    }
+    .school-name {
+      flex: 1; font-weight: 500; color: #0f172a;
+    }
+    .school-year {
+      font-size: 12.5px; font-weight: 700; color: #b45309;
+      font-variant-numeric: tabular-nums; flex-shrink: 0;
+    }
+    .dir-note {
+      margin-top: 16px;
+      font-size: 12px; color: #64748b; text-align: center;
+    }
+    .dir-empty {
+      display: none; text-align: center; padding: 28px 16px;
+      color: #64748b; font-size: 13.5px; background: #fff;
+      border: 1px dashed #cbd5e1; border-radius: 14px;
+    }
+
     /* Closing Tribute & Credits */
     .closing-section {
       padding: 3rem 0 4rem;
@@ -603,6 +721,7 @@
           <a href="#stats" data-en="Key Figures">核心数据</a>
           <a href="#timeline" data-en="Six Historical Eras">六大时代时间轴</a>
           <a href="#systems" data-en="Four School Tracks">当代四大体系一览</a>
+          <a href="#directory" data-en="CIS &amp; SMJK Directory">全国独中与华中名录</a>
           <a href="#credits" data-en="Sources &amp; Credits">史料与图源致谢</a>
         </div>
       </div>
@@ -1035,6 +1154,48 @@
       </div>
     </section>
 
+    <!-- 全国独中（63所）与华中（81所）完整名录 -->
+    <section id="directory" class="directory-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-en="COMPLETE DIRECTORY · BY STATE &amp; FOUNDING YEAR">完整名录 · 按州属与最早创校年份</span>
+          <h2 class="section-title" data-en="Malaysia CIS (63) &amp; SMJK (81) School Directory">马来西亚全国独中与华中名录</h2>
+          <p class="section-desc" data-en="Vertical state-by-state lists of all 60+2+1 Chinese Independent High Schools and 81 Conforming Secondary Schools, labelled with their earliest founding year.">按州属分类、精简竖直列出全马 60+2+1 所华文独立中学与 81 所国民型华文中学（华中），并标注各校最早创校年份，方便检索与对照。</p>
+        </div>
+
+        <div class="dir-controls">
+          <div class="dir-tabs" role="tablist">
+            <button type="button" class="dir-tab active" data-target="panel-cis" onclick="switchDirTab('panel-cis', this)">
+              <span data-en="Chinese Independent High (CIS)">华文独立中学（独中）</span>
+              <span class="tab-pill">60+2+1 = 63</span>
+            </button>
+            <button type="button" class="dir-tab" data-target="panel-smjk" onclick="switchDirTab('panel-smjk', this)">
+              <span data-en="Conforming Secondary (SMJK)">国民型华文中学（华中）</span>
+              <span class="tab-pill">81</span>
+            </button>
+          </div>
+          <div class="dir-search-wrap">
+            <i class="fas fa-search"></i>
+            <input id="dir-search-input" type="text" class="dir-search" placeholder="搜索校名、州属或年份…" oninput="filterDirectory(this.value)">
+          </div>
+        </div>
+
+        <div id="panel-cis" class="dir-panel active">
+          <div id="grid-cis" class="dir-grid"></div>
+          <div id="empty-cis" class="dir-empty" data-en="No matching independent schools found.">未找到符合条件的独中。</div>
+        </div>
+
+        <div id="panel-smjk" class="dir-panel">
+          <div id="grid-smjk" class="dir-grid"></div>
+          <div id="empty-smjk" class="dir-empty" data-en="No matching conforming schools found.">未找到符合条件的华中。</div>
+        </div>
+
+        <p class="dir-note" data-en="Note: Years shown reflect each school's earliest documented founding year (including parent/primary origins). Secondary department or conversion years for century-old schools may be later.">
+          注：创校年份统一按各校公开校史之最早创校（含母校/总校）年份整理；部分百年名校之中学部创办或 1962 年改制年份较晚。
+        </p>
+      </div>
+    </section>
+
     <!-- 温润致敬结语与图源合规声明 -->
     <section id="credits" class="closing-section">
       <div class="container">
@@ -1155,7 +1316,174 @@
       window.applyLanguage(window.currentLang === 'zh' ? 'en' : 'zh');
     };
 
+    const CIS_DATA = [
+      { state: '吉隆坡', stateEn: 'Kuala Lumpur', schools: [
+        ['尊孔独立中学', 1906], ['坤成中学', 1908], ['循人中学', 1913], ['吉隆坡中华独立中学', 1919]
+      ]},
+      { state: '雪兰莪', stateEn: 'Selangor', schools: [
+        ['巴生中华独立中学', 1911], ['巴生滨华中学', 1923], ['巴生兴华中学', 1947], ['巴生光华独立中学', 1954]
+      ]},
+      { state: '柔佛', stateEn: 'Johor', schools: [
+        ['麻坡中化中学', 1912], ['新山宽柔中学', 1913], ['居銮中华中学', 1918], ['笨珍培群独立中学', 1922],
+        ['利丰港培华独立中学', 1929], ['峇株吧辖华仁中学', 1940], ['新文龙中华中学', 1957], ['永平中学', 1957],
+        ['宽柔中学古来分校', 2005], ['宽柔中学至达城分校', 2020]
+      ]},
+      { state: '马六甲', stateEn: 'Melaka', schools: [
+        ['马六甲培风中学', 1913]
+      ]},
+      { state: '森美兰', stateEn: 'Negeri Sembilan', schools: [
+        ['芙蓉中华中学', 1913], ['波德申中华中学', 1914]
+      ]},
+      { state: '霹雳', stateEn: 'Perak', schools: [
+        ['怡保育才独立中学', 1908], ['江沙崇华独立中学', 1911], ['金宝培元独立中学', 1912],
+        ['太平华联中学', 1913], ['怡保培南中学', 1917], ['安顺三民独立中学', 1929],
+        ['曼绒南华独立中学', 1936], ['怡保深斋中学', 1959], ['班台育青中学', 1962]
+      ]},
+      { state: '槟城', stateEn: 'Penang', schools: [
+        ['槟城锺灵独立中学', 1917], ['大山脚日新独立中学', 1918], ['槟城韩江中学', 1919],
+        ['槟华女子独立中学', 1919], ['槟城菩提独立中学', 1940]
+      ]},
+      { state: '吉打', stateEn: 'Kedah', schools: [
+        ['亚罗士打吉华独立中学', 1911], ['亚罗士打新民独立中学', 1957], ['双溪大年新民独立中学', 1957]
+      ]},
+      { state: '吉兰丹', stateEn: 'Kelantan', schools: [
+        ['哥打峇鲁中华独立中学', 1918]
+      ]},
+      { state: '彭亨', stateEn: 'Pahang', schools: [
+        ['关丹中华中学', 2012]
+      ]},
+      { state: '沙巴', stateEn: 'Sabah', schools: [
+        ['山打根育源中学', 1962], ['亚庇建国中学', 1963], ['斗湖巴华中学', 1964],
+        ['亚庇沙巴崇正中学', 1965], ['丹南崇正中学', 1965], ['吧巴中学', 1965],
+        ['保佛中学', 1966], ['拿笃中学', 1969], ['古达培正中学', 1969]
+      ]},
+      { state: '砂拉越', stateEn: 'Sarawak', schools: [
+        ['诗巫建兴中学', 1946], ['诗巫光民中学', 1952], ['民都鲁开智中学', 1952],
+        ['古晋中华第一中学', 1958], ['古晋中华第三中学', 1958], ['古晋中华第四中学', 1960],
+        ['诗巫公民中学', 1960], ['诗巫公教中学', 1960], ['美里培民中学', 1961],
+        ['诗巫黄乃裳中学', 1967], ['美里廉律中学', 1967], ['石角民立中学', 1967],
+        ['泗里街民立中学', 1967], ['西连民众中学', 1968]
+      ]}
+    ];
+
+    const SMJK_DATA = [
+      { state: '吉隆坡', stateEn: 'Kuala Lumpur', schools: [
+        ['尊孔国民型华文中学', 1906], ['吉隆坡中华国民型华文中学', 1919]
+      ]},
+      { state: '雪兰莪', stateEn: 'Selangor', schools: [
+        ['巴生中华国民型华文中学', 1911], ['加影育华国民型华文中学', 1918], ['巴生光华国民型华文中学', 1955],
+        ['八打灵公教国民型华文中学', 1956], ['适耕庄育群国民型华文中学', 1959], ['加影育华国民型华文中学二校', 2020]
+      ]},
+      { state: '柔佛', stateEn: 'Johor', schools: [
+        ['利丰港培华国民型华文中学', 1929], ['昔加末昔华国民型华文中学', 1950], ['拉美士培智国民型华文中学', 1958]
+      ]},
+      { state: '马六甲', stateEn: 'Melaka', schools: [
+        ['马六甲育民国民型华文中学', 1947], ['马六甲公教国民型华文中学', 1958], ['马六甲圣母女子国民型华文中学', 1960],
+        ['马六甲华文国民型高等中学', 1960], ['普罗士邦国民型华文中学', 1961]
+      ]},
+      { state: '森美兰', stateEn: 'Negeri Sembilan', schools: [
+        ['芙蓉振华国民型华文中学', 1935], ['瓜拉庇劳中华国民型华文中学', 1948],
+        ['马口启文国民型华文中学', 1957], ['芙蓉振华二校国民型华文中学', 2005]
+      ]},
+      { state: '霹雳', stateEn: 'Perak', schools: [
+        ['怡保育才国民型华文中学', 1908], ['江沙崇华国民型华文中学', 1911], ['金宝培元国民型华文中学', 1912],
+        ['太平华联国民型华文中学', 1913], ['怡保培南国民型华文中学', 1917], ['和丰兴中国民型华文中学', 1923],
+        ['安顺三民国民型华文中学', 1929], ['怡保霹雳女子国民型华文中学', 1932], ['华都牙也育群国民型华文中学', 1934],
+        ['实兆远南华国民型华文中学', 1935], ['怡保圣母玛利亚国民型华文中学', 1948], ['怡保三德国民型华文中学', 1952],
+        ['红土坎天定国民型华文中学', 1954], ['美罗中华国民型华文中学', 1955], ['丹绒马林公教国民型华文中学', 1959],
+        ['爱大华国民型华文中学', 1959], ['巴里文打吉辇国民型华文中学', 1959]
+      ]},
+      { state: '槟城', stateEn: 'Penang', schools: [
+        ['槟城孔圣庙中华国民型华文中学', 1904], ['槟城锺灵国民型华文中学', 1917], ['大山脚日新国民型华文中学', 1918],
+        ['槟华女子国民型华文中学', 1919], ['槟城菩提国民型华文中学', 1935], ['槟城协和国民型华文中学', 1939],
+        ['柑仔园修道院国民型华文中学', 1947], ['浮罗山背圣心国民型华文中学', 1956], ['槟城恒毅国民型华文中学', 1957],
+        ['北海锺灵国民型华文中学', 1986], ['威南日新国民型华文中学', 2017], ['恒毅国民型华文中学峇央峇鲁分校', 2017]
+      ]},
+      { state: '吉打', stateEn: 'Kedah', schools: [
+        ['亚罗士打吉华国民型华文中学', 1911], ['双溪大年新民国民型华文中学', 1957],
+        ['居林觉民国民型华文中学', 1957], ['吉华国民型华文中学二校', 1985]
+      ]},
+      { state: '玻璃市', stateEn: 'Perlis', schools: [
+        ['玻璃市国民型华文中学', 1959]
+      ]},
+      { state: '吉兰丹', stateEn: 'Kelantan', schools: [
+        ['哥打峇鲁中华国民型华文中学', 1918], ['哥打峇鲁中正国民型华文中学', 1959]
+      ]},
+      { state: '登嘉楼', stateEn: 'Terengganu', schools: [
+        ['瓜拉登嘉楼中华维新国民型华文中学', 1949]
+      ]},
+      { state: '彭亨', stateEn: 'Pahang', schools: [
+        ['文冬启文国民型华文中学', 1916], ['立卑中华国民型华文中学', 1930], ['劳勿中竞国民型华文中学', 1947],
+        ['关丹丹那布爹国民型华文中学', 1952], ['直凉国民型华文中学', 1955],
+        ['文冬公教国民型华文中学', 1957], ['文德甲华联国民型华文中学', 1958]
+      ]},
+      { state: '沙巴', stateEn: 'Sabah', schools: [
+        ['山打根双修国民型华文中学', 1907], ['古达乐育国民型华文中学', 1934], ['山打根中华国民型华文中学', 1938],
+        ['亚庇中学（国民型）', 1949], ['丹南中华国民型华文中学', 1950],
+        ['亚庇善导国民型华文中学', 1967], ['根地咬根华国民型华文中学', 1968]
+      ]},
+      { state: '砂拉越', stateEn: 'Sarawak', schools: [
+        ['诗巫中华国民型华文中学', 1907], ['古晋中学（国民型）', 1916], ['诗巫光华国民型华文中学', 1916],
+        ['诗巫中兴国民型华文中学', 1917], ['民丹莪中正国民型华文中学', 1917], ['诗巫敦化国民型华文中学', 1922],
+        ['泗里街高级国民型华文中学', 1926], ['诗巫东华国民型华文中学', 1930],
+        ['美里中华国民型华文中学', 1952], ['民丹莪开中国民型华文中学', 1953]
+      ]}
+    ];
+
+    function renderDirectory(containerId, data) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      let idx = 1;
+      container.innerHTML = data.map(group => {
+        const itemsHtml = group.schools.map(([name, yr]) => {
+          const cur = idx++;
+          const searchText = (group.state + ' ' + group.stateEn + ' ' + name + ' ' + yr).toLowerCase();
+          return `<li class="school-item" data-search="${searchText}"><span class="school-idx">${cur}</span><span class="school-name">${name}</span><span class="school-year">${yr}</span></li>`;
+        }).join('');
+        return `<div class="state-card" data-state-search="${(group.state + ' ' + group.stateEn).toLowerCase()}"><div class="state-head"><span class="state-name" data-en="${group.stateEn} (${group.state})">${group.state}</span><span class="state-count" data-en="${group.schools.length} ${group.schools.length === 1 ? 'school' : 'schools'}">${group.schools.length} 所</span></div><ol class="school-list">${itemsHtml}</ol></div>`;
+      }).join('');
+    }
+
+    window.switchDirTab = function (panelId, btn) {
+      document.querySelectorAll('.dir-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.dir-panel').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const panel = document.getElementById(panelId);
+      if (panel) panel.classList.add('active');
+      const inp = document.getElementById('dir-search-input');
+      if (inp) filterDirectory(inp.value);
+    };
+
+    window.filterDirectory = function (query) {
+      const q = (query || '').trim().toLowerCase();
+      ['cis', 'smjk'].forEach(key => {
+        const grid = document.getElementById('grid-' + key);
+        const empty = document.getElementById('empty-' + key);
+        if (!grid) return;
+        let visibleCards = 0;
+        grid.querySelectorAll('.state-card').forEach(card => {
+          let visibleItems = 0;
+          card.querySelectorAll('.school-item').forEach(li => {
+            const match = !q || li.getAttribute('data-search').includes(q);
+            li.classList.toggle('hidden-item', !match);
+            if (match) visibleItems++;
+          });
+          card.classList.toggle('hidden-state', visibleItems === 0);
+          if (visibleItems > 0) visibleCards++;
+        });
+        if (empty) empty.style.display = visibleCards === 0 ? 'block' : 'none';
+      });
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
+      renderDirectory('grid-cis', CIS_DATA);
+      renderDirectory('grid-smjk', SMJK_DATA);
+      const origApply = window.applyLanguage;
+      window.applyLanguage = function (lang) {
+        origApply(lang);
+        const inp = document.getElementById('dir-search-input');
+        if (inp) inp.placeholder = lang === 'en' ? 'Search school, state, or year…' : '搜索校名、州属或年份…';
+      };
       try {
         if (localStorage.getItem('lma_lang') === 'en') window.applyLanguage('en');
       } catch (e) {}
