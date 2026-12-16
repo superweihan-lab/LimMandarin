@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>华教历史 | 林老师华文补习 Lim Mandarin Academy</title>
-  <meta name="description" content="马来西亚华文教育历史专题整理中 — Lim Mandarin Academy 致敬薪火相传的华教先贤。">
+  <title>马来西亚华教历史 | 林老师华文补习 Lim Mandarin Academy</title>
+  <meta name="description" content="从1819年槟城五福书院到当代1,303所华小、81所华中、国中华文班与60+2+1所独中——以客观史实与图文时间轴，带您一眼看懂马来西亚华文教育二百余年发展历程。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chinese-tuition.com/history.html">
   <meta property="og:site_name" content="林老师华文补习 Lim Mandarin Academy">
   <meta property="og:title" content="马来西亚华教历史 | 林老师华文补习">
-  <meta property="og:description" content="马来西亚华文教育历史专题整理中 — Lim Mandarin Academy。">
+  <meta property="og:description" content="回望1819至2026年马来西亚华文教育六大时代与当代四大体系（华小/华中/国中华文班/独中），致敬薪火相传的华教先贤。">
   <meta property="og:image" content="https://chinese-tuition.com/images/logo.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="1024">
   <link rel="icon" type="image/jpeg" href="images/logo.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=ZCOOL+XiaoWei&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -24,19 +24,22 @@
       font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #f8fafc;
       color: #1e293b;
-      line-height: 1.7;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: transparent; }
+    img { max-width: 100%; display: block; }
 
-    /* Header (matches index.html) */
+    /* Header (matches index.html red-line standards) */
     .site-header {
       position: sticky; top: 0; z-index: 40;
       background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid #f1f5f9;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
@@ -91,70 +94,406 @@
       .btn-menu, .mobile-menu { display: none !important; }
     }
 
-    /* Main Literary Hero */
+    /* Main Container */
     .history-main {
       flex: 1;
-      background: linear-gradient(180deg, rgba(255, 251, 235, 0.9) 0%, #f8fafc 45%, #f8fafc 100%);
-      padding: 4rem 1rem 5rem;
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 28%, #f8fafc 100%);
     }
-    .history-wrap { max-width: 52rem; margin: 0 auto; text-align: center; }
-    .status-pill {
+    .container {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 3.5rem 0 2.25rem;
+      text-align: center;
+      position: relative;
+    }
+    .era-pill {
       display: inline-flex; align-items: center; gap: 8px;
       background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
       font-size: 12px; font-weight: 700; padding: 6px 16px; border-radius: 9999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px; letter-spacing: 0.04em;
     }
-    .status-dot {
-      width: 8px; height: 8px; border-radius: 9999px; background: #f59e0b;
+    .era-pill-dot {
+      width: 7px; height: 7px; border-radius: 9999px; background: #d97706;
     }
     .page-title {
       font-family: 'Noto Serif SC', serif;
-      font-size: clamp(34px, 8.5vw, 56px); font-weight: 900; letter-spacing: 0.14em;
-      background: linear-gradient(135deg, #0f172a 0%, #78350f 65%, #b45309 100%);
+      font-size: clamp(32px, 7.5vw, 54px); font-weight: 900; letter-spacing: 0.12em;
+      background: linear-gradient(135deg, #0f172a 0%, #78350f 60%, #b45309 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
       line-height: 1.25;
+      margin-bottom: 14px;
     }
-    .quote-box {
-      margin: 26px auto 0; max-width: 38rem;
-      background: #fff; border: 1px solid #fde68a; border-radius: 24px;
-      padding: 28px 24px; box-shadow: 0 8px 24px -8px rgba(120, 53, 15, 0.1);
+    html[lang="en"] .page-title {
+      letter-spacing: 0.01em;
+      font-size: clamp(26px, 5vw, 44px);
     }
-    .quote-text {
-      font-family: 'Noto Serif SC', serif; font-size: 17px; font-weight: 600; color: #78350f;
+    .hero-subtitle {
+      max-width: 44rem; margin: 0 auto;
+      font-size: 15px; color: #475569; line-height: 1.8;
+    }
+    .quick-nav {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin-top: 22px;
+    }
+    .quick-nav a {
+      background: #fff; border: 1px solid #e2e8f0; color: #334155;
+      font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 9999px;
+      transition: all 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .quick-nav a:hover {
+      border-color: #f59e0b; color: #b45309; background: #fffbeb;
+    }
+
+    /* Key Stats Cards */
+    .stats-section {
+      padding: 0.75rem 0 2.75rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #d97706;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.06);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .stat-card.accent-emerald { border-top-color: #059669; }
+    .stat-card.accent-blue { border-top-color: #2563eb; }
+    .stat-card.accent-rose { border-top-color: #be123c; }
+    .stat-num {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(26px, 4.5vw, 34px);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 13.5px; font-weight: 700; color: #334155;
+      margin-top: 6px;
+    }
+    .stat-note {
+      font-size: 12px; color: #64748b; line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em;
+      color: #b45309; background: #fef3c7; border: 1px solid #fde68a;
+      padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(24px, 4.5vw, 32px); font-weight: 900; color: #0f172a;
+      line-height: 1.3;
+    }
+    .section-desc {
+      max-width: 40rem; margin: 8px auto 0;
+      font-size: 14px; color: #64748b;
+    }
+
+    /* 6-Era Alternating Timeline */
+    .timeline-section {
+      padding: 2rem 0 3.5rem;
+    }
+    .timeline-list {
+      position: relative;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    @media (min-width: 860px) {
+      .timeline-list::before {
+        content: "";
+        position: absolute; top: 24px; bottom: 24px; left: 50%;
+        width: 2px; transform: translateX(-50%);
+        background: linear-gradient(180deg, #fde68a 0%, #d97706 50%, #cbd5e1 100%);
+        z-index: 0;
+      }
+      .timeline-list { gap: 40px; }
+    }
+    .era-row {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 6px 22px -10px rgba(15, 23, 42, 0.08);
+    }
+    @media (min-width: 860px) {
+      .era-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 44px;
+        padding: 26px 28px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+      .era-row::after {
+        content: "";
+        position: absolute; left: 50%; top: 50%;
+        width: 14px; height: 14px; border-radius: 9999px;
+        background: #d97706; border: 3px solid #fffbeb;
+        box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
+        transform: translate(-50%, -50%);
+        z-index: 2;
+      }
+      .era-row.reverse .era-media { order: 2; }
+      .era-row.reverse .era-body { order: 1; }
+    }
+    .era-media {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+    }
+    .era-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .era-media.archival img {
+      filter: sepia(14%) contrast(1.04);
+    }
+    .era-caption {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 9px 14px;
+      font-size: 11.5px;
+      color: #64748b;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .era-body {
+      background: #fff;
+      border-radius: 18px;
+    }
+    @media (min-width: 860px) {
+      .era-body {
+        border: 1px solid #e2e8f0;
+        padding: 24px 26px;
+        box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+      }
+    }
+    .era-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
       margin-bottom: 10px;
     }
-    .quote-sub { font-size: 14px; color: #64748b; }
+    .era-badge {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 12px; font-weight: 900;
+      color: #92400e; background: #fef3c7; border: 1px solid #fde68a;
+      padding: 3px 10px; border-radius: 9999px;
+    }
+    .era-years {
+      font-size: 13px; font-weight: 700; color: #b45309;
+      letter-spacing: 0.03em;
+    }
+    .era-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 20px; font-weight: 900; color: #0f172a;
+      line-height: 1.35; margin-bottom: 10px;
+    }
+    .era-text {
+      font-size: 14.5px; color: #334155; line-height: 1.8;
+    }
+    .era-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 12px;
+    }
+    .era-tag {
+      font-size: 11.5px; font-weight: 600; color: #475569;
+      background: #f1f5f9; padding: 3px 9px; border-radius: 6px;
+    }
 
-    /* Planned Chapters Preview */
-    .chapters-grid {
-      display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px;
-      margin-top: 2.5rem; text-align: left;
+    /* Lightweight Collapsible Details */
+    .era-details {
+      margin-top: 14px;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 10px;
     }
-    @media (min-width: 640px) { .chapters-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .chapter-card {
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    .era-details summary {
+      list-style: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 700; color: #b45309;
+      cursor: pointer; user-select: none;
+      padding: 4px 0;
     }
-    .chapter-num {
-      font-family: 'Noto Serif SC', serif; font-size: 12px; font-weight: 900; color: #b45309;
-      background: #fef3c7; display: inline-block; padding: 3px 10px; border-radius: 9999px;
+    .era-details summary::-webkit-details-marker { display: none; }
+    .era-details summary .chev {
+      font-size: 10px; transition: transform 0.2s;
+    }
+    .era-details[open] summary .chev { transform: rotate(90deg); }
+    .era-details-body {
+      margin-top: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.7;
+    }
+
+    /* Four Systems Overview Section */
+    .systems-section {
+      padding: 3rem 0 3.5rem;
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .svg-board {
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 100%);
+      border: 1px solid #fde68a;
+      border-radius: 20px;
+      padding: 18px 14px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+    .svg-board svg {
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .systems-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .systems-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .systems-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .sys-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .sys-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .sys-code {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
+      padding: 3px 9px; border-radius: 9999px;
+    }
+    .sys-sjkc .sys-code { background: #fef3c7; color: #92400e; }
+    .sys-smjk .sys-code { background: #dbeafe; color: #1e40af; }
+    .sys-smk .sys-code { background: #d1fae5; color: #065f46; }
+    .sys-cis .sys-code { background: #ffe4e6; color: #9f1239; }
+    .sys-count {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 15px; font-weight: 900; color: #0f172a;
+    }
+    .sys-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 17px; font-weight: 900; color: #0f172a;
+    }
+    .sys-desc {
+      font-size: 13px; color: #475569; line-height: 1.65; flex: 1;
+    }
+    .sys-meta {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      font-size: 12px; color: #64748b;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .sys-meta strong { color: #334155; }
+
+    /* Closing Tribute & Credits */
+    .closing-section {
+      padding: 3rem 0 4rem;
+    }
+    .tribute-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+      border: 1px solid #fde68a;
+      border-radius: 24px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px -12px rgba(120, 53, 15, 0.12);
+    }
+    .tribute-quote {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(18px, 3.5vw, 22px);
+      font-weight: 700; color: #78350f;
       margin-bottom: 10px;
     }
-    .chapter-title { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-    .chapter-desc { font-size: 13px; color: #64748b; line-height: 1.6; }
-
-    .back-btn {
+    .tribute-text {
+      max-width: 40rem; margin: 0 auto;
+      font-size: 14px; color: #475569; line-height: 1.8;
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin-top: 22px;
+    }
+    .btn-dark {
       display: inline-flex; align-items: center; gap: 8px;
-      margin-top: 2.5rem; background: #0f172a; color: #fff;
-      padding: 12px 26px; border-radius: 14px; font-size: 14px; font-weight: 600;
+      background: #0f172a; color: #fff;
+      padding: 11px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
       transition: background 0.15s, transform 0.15s;
     }
-    .back-btn:hover { background: #1e293b; transform: translateY(-2px); }
+    .btn-dark:hover { background: #1e293b; transform: translateY(-1px); }
+    .btn-amber {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #d97706; color: #fff;
+      padding: 11px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-amber:hover { background: #b45309; transform: translateY(-1px); }
+
+    .credits-box {
+      margin-top: 28px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.75;
+    }
+    .credits-title {
+      font-size: 13px; font-weight: 700; color: #334155;
+      margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .credits-list {
+      list-style: disc; padding-left: 18px;
+    }
+    .credits-list li { margin-bottom: 3px; }
 
     /* Footer */
     .site-footer {
-      background: #0f172a; color: #94a3b8; padding: 2.5rem 1rem; border-top: 1px solid #1e293b;
+      background: #0f172a; color: #94a3b8; padding: 2.5rem 1rem 5.5rem; border-top: 1px solid #1e293b;
       font-size: 13px;
+    }
+    @media (min-width: 640px) {
+      .site-footer { padding: 2.5rem 1rem 4.5rem; }
     }
     .footer-inner {
       max-width: 72rem; margin: 0 auto; display: flex; flex-direction: column;
@@ -188,7 +527,7 @@
 </head>
 <body>
 
-  <!-- 顶部导航栏 -->
+  <!-- 顶部导航栏（保留 8 个四字统一导航、42x42 Logo、双行品牌名与手机单行防折断锁） -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand-link">
@@ -196,26 +535,26 @@
           <img src="images/logo.jpg" data-img-base="images/logo" alt="Logo" onerror="handleImgFallback(this)">
         </div>
         <div class="brand-text">
-          <span class="brand-title">林老师华文补习</span>
+          <span class="brand-title" data-en="Lim Mandarin Academy">林老师华文补习</span>
           <span class="brand-subtag">Lim Mandarin Academy (LMA)</span>
         </div>
       </a>
 
       <nav class="desktop-nav">
-        <a href="index.html">官网首页</a>
-        <a href="index.html#courses-section">课程体系</a>
-        <a href="index.html#timetable-section">上课时间</a>
-        <a href="index.html#teacher-section">师资团队</a>
-        <a href="index.html#google-reviews-section">真实口碑</a>
-        <a href="index.html#faq-section">常见问答</a>
-        <a href="resources.html">学习资料</a>
-        <a href="history.html" class="nav-active">华教历史</a>
+        <a href="index.html" data-en="Home">官网首页</a>
+        <a href="index.html#courses-section" data-en="Courses">课程体系</a>
+        <a href="index.html#timetable-section" data-en="Timetable">上课时间</a>
+        <a href="index.html#teacher-section" data-en="Teachers">师资团队</a>
+        <a href="index.html#google-reviews-section" data-en="Reviews">真实口碑</a>
+        <a href="index.html#faq-section" data-en="FAQ">常见问答</a>
+        <a href="resources.html" data-en="Resources">学习资料</a>
+        <a href="history.html" class="nav-active" data-en="Chinese Ed">华教历史</a>
       </nav>
 
       <div class="header-actions">
         <a href="https://wa.me/60146023321?text=你好，我想咨询2027年LMA全线上课程详情" target="_blank" class="btn-enrol">
           <i class="fab fa-whatsapp"></i>
-          <span>报名</span>
+          <span data-en="Enrol">报名</span>
         </a>
         <button onclick="toggleMobileMenu()" class="btn-menu" aria-label="菜单">
           <i class="fas fa-bars"></i>
@@ -224,65 +563,517 @@
     </div>
 
     <div id="mobile-dropdown-menu" class="mobile-menu">
-      <a href="index.html">🏠 官网首页</a>
-      <a href="index.html#courses-section">📚 课程体系</a>
-      <a href="index.html#timetable-section">📅 上课时间</a>
-      <a href="index.html#teacher-section">👨‍🏫 师资团队</a>
-      <a href="index.html#google-reviews-section">⭐ 真实口碑</a>
-      <a href="index.html#faq-section">❓ 常见问答</a>
-      <a href="resources.html">📂 学习资料</a>
-      <a href="history.html" class="nav-active">📜 华教历史</a>
+      <a href="index.html" data-en="🏠 Home">🏠 官网首页</a>
+      <a href="index.html#courses-section" data-en="📚 Courses">📚 课程体系</a>
+      <a href="index.html#timetable-section" data-en="📅 Timetable">📅 上课时间</a>
+      <a href="index.html#teacher-section" data-en="👨‍🏫 Teachers">👨‍🏫 师资团队</a>
+      <a href="index.html#google-reviews-section" data-en="⭐ Reviews">⭐ 真实口碑</a>
+      <a href="index.html#faq-section" data-en="❓ FAQ">❓ 常见问答</a>
+      <a href="resources.html" data-en="📂 Resources">📂 学习资料</a>
+      <a href="history.html" class="nav-active" data-en="📜 Chinese Ed">📜 华教历史</a>
     </div>
   </header>
 
   <main class="history-main">
-    <div class="history-wrap">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>专题整理中 · 敬请期待</span>
-      </div>
 
-      <h1 class="page-title">马来西亚华教历史</h1>
-
-      <div class="quote-box">
-        <p class="quote-text">“薪火相传，弦歌不辍。”</p>
-        <p class="quote-sub">本专栏正在精心梳理马来西亚华文教育二百余年的风雨历程、重要先贤与关键节点，期盼让每一位学子在学习华文的同时，看见母语背后的温度与根脉。</p>
-      </div>
-
-      <div class="chapters-grid">
-        <div class="chapter-card">
-          <span class="chapter-num">第一篇 · 筹备中</span>
-          <h3 class="chapter-title">私塾萌芽与早期华校</h3>
-          <p class="chapter-desc">从五福书院到各地华文小学的创办，回望南来先贤兴学办校的初心。</p>
+    <!-- Hero 标题区 -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="era-pill">
+          <span class="era-pill-dot"></span>
+          <span data-en="1819 — 2026 · Over Two Centuries of Heritage">1819 — 2026 · 薪火二百余载</span>
         </div>
-        <div class="chapter-card">
-          <span class="chapter-num">第二篇 · 筹备中</span>
-          <h3 class="chapter-title">风云岁月与华教坚守</h3>
-          <p class="chapter-desc">华教先辈力争母语教育平等地位，守护华小、华中与独中火种的关键历程。</p>
-        </div>
-        <div class="chapter-card">
-          <span class="chapter-num">第三篇 · 筹备中</span>
-          <h3 class="chapter-title">当代传承与时代新章</h3>
-          <p class="chapter-desc">华文教育在新时代的蓬勃发展，以及年轻一代如何接过文化传承的接力棒。</p>
+
+        <h1 class="page-title" data-en="History of Chinese Education in Malaysia">马来西亚华教历史</h1>
+
+        <p class="hero-subtitle" data-en="From Penang's Wufu Shuyuan in 1819 to the most comprehensive Chinese education system outside Greater China—an objective, clear overview honouring the pioneers who kept mother-tongue education alive.">
+          从 1819 年槟城五福书院，到如今中港台以外最完整的华文教育体系。我们以客观史实与精简图文，带家长与学子回望二百余年兴学之路，温润致敬代代守护母语教育的先贤。
+        </p>
+
+        <div class="quick-nav">
+          <a href="#stats" data-en="Key Figures">核心数据</a>
+          <a href="#timeline" data-en="Six Historical Eras">六大时代时间轴</a>
+          <a href="#systems" data-en="Four School Tracks">当代四大体系一览</a>
+          <a href="#credits" data-en="Sources &amp; Credits">史料与图源致谢</a>
         </div>
       </div>
+    </section>
 
-      <a href="index.html" class="back-btn">
-        <i class="fas fa-arrow-left"></i>
-        <span>返回官网首页</span>
-      </a>
-    </div>
+    <!-- 顶部核心数据卡片 -->
+    <section id="stats" class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div>
+              <div class="stat-num" data-en="200+ Yrs">200+ 年</div>
+              <div class="stat-label" data-en="Continuous Heritage">华教历史根脉</div>
+            </div>
+            <p class="stat-note" data-en="Traced back to Penang's Wufu Shuyuan (1819), spanning primary to tertiary levels.">始于 1819 年槟城五福书院，贯通小学、中学至大专</p>
+          </div>
+
+          <div class="stat-card accent-emerald">
+            <div>
+              <div class="stat-num">1,303</div>
+              <div class="stat-label" data-en="Chinese Primary Schools (SJKC)">全国华文小学（华小）</div>
+            </div>
+            <p class="stat-note" data-en="~464,000 students enrolled; nearly 20% are non-Chinese Malaysians.">在校生约 46 万余人，非华裔友族生占比已近 20%</p>
+          </div>
+
+          <div class="stat-card accent-blue">
+            <div>
+              <div class="stat-num" data-en="81 Schools">81 所</div>
+              <div class="stat-label" data-en="Conforming Secondary (SMJK)">国民型华文中学（华中）</div>
+            </div>
+            <p class="stat-note" data-en="Government-aided schools preserving Chinese heritage &amp; regular Mandarin classes.">政府资助改制中学，保留浓厚华校传统与每周华文正课</p>
+          </div>
+
+          <div class="stat-card accent-rose">
+            <div>
+              <div class="stat-num">60+2+1</div>
+              <div class="stat-label" data-en="Independent High Schools (CIS)">华文独立中学（共 63 所）</div>
+            </div>
+            <p class="stat-note" data-en="60 traditional CIS + 2 Foon Yew branch campuses + Chong Hwa Kuantan.">60 所传统独中 + 宽柔两分校 + 关丹中华中学，报考统考 UEC</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 六大时代精简时间轴 -->
+    <section id="timeline" class="timeline-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-en="TIMELINE · 1819 — PRESENT">历史脉络 · 1819 — 至今</span>
+          <h2 class="section-title" data-en="Six Defining Eras of Malaysian Chinese Education">六大时代精简时间轴</h2>
+          <p class="section-desc" data-en="Concise 100-word summaries for each era—click to expand additional historical context.">每个时代精选核心史实，一目了然；点击下方折页可按需展开延伸背景。</p>
+        </div>
+
+        <div class="timeline-list">
+
+          <!-- 时代一 -->
+          <article class="era-row">
+            <div class="era-media archival">
+              <img src="images/history/era1-chung-ling-1935.jpg" alt="1935年槟城钟灵学校历史旧照" loading="lazy">
+              <div class="era-caption">
+                <span data-en="Penang Chung Ling School archival photo (1935)">1935 年槟城钟灵学校旧照</span>
+                <span data-en="Public Domain">公有领域</span>
+              </div>
+            </div>
+            <div class="era-body">
+              <div class="era-meta">
+                <span class="era-badge" data-en="Era 01">第一时代</span>
+                <span class="era-years">1819 — 1940s</span>
+              </div>
+              <h3 class="era-title" data-en="Early Academies &amp; Modern Chinese Schools">私塾萌芽与新式学堂</h3>
+              <p class="era-text" data-en="In 1819, Wufu Shuyuan in Penang marked the earliest documented Chinese school in Malaya. By the early 20th century, communities founded modern schools such as Chung Hwa Penang (1904), Confucian KL (1906), Kuen Cheng Girls' (1908), Foon Yew JB (1913), and Chung Ling Penang (1917), gradually shifting instruction from dialects to Mandarin.">
+                1819 年槟城五福书院开启了马来亚有文献记载的华文教育先声。20 世纪初，受维新思潮影响，各地华社陆续兴办新式学堂——槟城中华（1904）、吉隆坡尊孔（1906）、坤成女校（1908）、新山宽柔（1913）与槟城钟灵（1917）相继诞生，教学语言也逐步由方言过渡至现代华语。
+              </p>
+              <div class="era-tags">
+                <span class="era-tag" data-en="1819 Wufu Shuyuan">1819 五福书院</span>
+                <span class="era-tag" data-en="1904 Chung Hwa Penang">1904 槟城中华</span>
+                <span class="era-tag" data-en="Dialect to Mandarin">方言转华语教学</span>
+              </div>
+              <details class="era-details">
+                <summary>
+                  <i class="fas fa-chevron-right chev"></i>
+                  <span data-en="More historical context">展开延伸史实</span>
+                </summary>
+                <div class="era-details-body" data-en="Early sishu (traditional academies) were commonly hosted inside clan associations and temples, funded entirely by immigrant merchants and labourers. Before World War II, hundreds of community-built Chinese schools already dotted Malaya, laying a strong grassroots foundation.">
+                  早期私塾多附设于会馆与庙宇，由南来先贤与乡团自发集资兴办。二战前，全马各地已遍布数百所华文小学与中学，确立了华社“自力更生、再穷不能穷教育”的优良传统。
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 时代二（定制矢量信息图卡片） -->
+          <article class="era-row reverse">
+            <div class="era-media" style="background:#fffbeb;">
+              <svg viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1951-1954 教总与董总成立历程示意">
+                <defs>
+                  <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fffbeb"/>
+                    <stop offset="100%" stop-color="#fef3c7"/>
+                  </linearGradient>
+                </defs>
+                <rect width="600" height="375" fill="url(#bg2)"/>
+                <text x="300" y="42" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="20" font-weight="900" fill="#78350f" data-en="1951–1954 · Birth of Dong Jiao Zong">1951 — 1954 · 董教总诞生示意</text>
+                <!-- Top two reports -->
+                <rect x="42" y="68" width="236" height="84" rx="14" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+                <text x="160" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c" data-en="1951 Barnes Report">1951《巴恩报告书》</text>
+                <text x="160" y="120" text-anchor="middle" font-size="12" fill="#64748b" data-en="Proposed single-stream schools">主张废除母语小学</text>
+                <text x="160" y="138" text-anchor="middle" font-size="12" fill="#64748b" data-en="replacing vernacular schools">改为单一源流国民小学</text>
+
+                <rect x="322" y="68" width="236" height="84" rx="14" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+                <text x="440" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#047857" data-en="1951 Fenn-Wu Report">1951《芬吴报告书》</text>
+                <text x="440" y="120" text-anchor="middle" font-size="12" fill="#64748b" data-en="Affirmed multilingual value">肯定多元社会母语价值</text>
+                <text x="440" y="138" text-anchor="middle" font-size="12" fill="#64748b" data-en="&amp; preserving Chinese schools">主张保留并发展华文学校</text>
+
+                <!-- Connectors -->
+                <path d="M160 152 L160 182 L440 182 L440 152" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+                <path d="M300 182 L300 212" fill="none" stroke="#d97706" stroke-width="2.5"/>
+                <polygon points="294,206 306,206 300,216" fill="#d97706"/>
+
+                <!-- Bottom two pillars -->
+                <rect x="42" y="220" width="242" height="106" rx="16" fill="#0f172a"/>
+                <text x="163" y="252" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="18" font-weight="900" fill="#fbbf24" data-en="1951 · Jiao Zong">1951 · 教总成立</text>
+                <text x="163" y="278" text-anchor="middle" font-size="12" fill="#e2e8f0" data-en="United Chinese School Teachers' Assoc.">马来亚华校教师会总会</text>
+                <text x="163" y="302" text-anchor="middle" font-size="11.5" fill="#94a3b8" data-en="Pioneers incl. Lim Lian Geok">林连玉等华教先贤奔走倡议</text>
+
+                <rect x="316" y="220" width="242" height="106" rx="16" fill="#78350f"/>
+                <text x="437" y="252" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="18" font-weight="900" fill="#fef3c7" data-en="1954 · Dong Zong">1954 · 董总成立</text>
+                <text x="437" y="278" text-anchor="middle" font-size="12" fill="#fde68a" data-en="United Chinese School Committees' Assoc.">马来亚华校董事联合会总会</text>
+                <text x="437" y="302" text-anchor="middle" font-size="11.5" fill="#fed7aa" data-en="Uniting school boards nationwide">凝聚全马华校董事会力量</text>
+
+                <text x="300" y="355" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e" data-en="Together forming Dong Jiao Zong — safeguarding mother-tongue education">董总与教总并肩合作 · 成为守护母语教育的精神堡垒</text>
+              </svg>
+              <div class="era-caption">
+                <span data-en="Editorial diagram: 1951–1954 key milestones">定制信息图：1951—1954 关键节点</span>
+                <span data-en="LMA Original SVG">LMA 原创矢量图</span>
+              </div>
+            </div>
+            <div class="era-body">
+              <div class="era-meta">
+                <span class="era-badge" data-en="Era 02">第二时代</span>
+                <span class="era-years">1951 — 1954</span>
+              </div>
+              <h3 class="era-title" data-en="Education Reports &amp; Founding of Dong Jiao Zong">报告书风云与董教总成立</h3>
+              <p class="era-text" data-en="In 1951, the colonial Barnes Report proposed replacing vernacular primary schools with a single-stream system, sparking deep concern; the same year's Fenn-Wu Report affirmed the value of multilingual education. To safeguard Chinese schools, teachers formed Jiao Zong (1951) and school boards formed Dong Zong (1954), guided by pioneers such as Lim Lian Geok.">
+                1951 年英殖民政府发表《巴恩报告书》，主张以单一源流取代各族母语小学，引发华社深切忧虑；同年《芬吴报告书》则肯定多元母语教育的价值。为守护华校根脉，全马华校教师与董事先后于 1951 年成立“教总”、1954 年成立“董总”，在林连玉等先贤奔走下，“董教总”成为凝聚华教力量的精神支柱。
+              </p>
+              <div class="era-tags">
+                <span class="era-tag" data-en="Barnes &amp; Fenn-Wu Reports">巴恩与芬吴报告书</span>
+                <span class="era-tag" data-en="1951 Jiao Zong">1951 教总</span>
+                <span class="era-tag" data-en="1954 Dong Zong">1954 董总</span>
+              </div>
+              <details class="era-details">
+                <summary>
+                  <i class="fas fa-chevron-right chev"></i>
+                  <span data-en="More historical context">展开延伸史实</span>
+                </summary>
+                <div class="era-details-body" data-en="Around the 1956 Razak Report and Malaya's 1957 Independence, Chinese education pioneers advocated peacefully for equal educational rights, famously articulating the vision of 'co-existence and shared prosperity' in a multicultural nation.">
+                  1956 年《拉萨报告书》与 1957 年独立前后，林连玉等华教先贤在国家建国进程中理性争取母语教育的合法地位，提出“多彩多姿，共存共荣”的多元文化理念，至今仍为社会所铭记。
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 时代三 -->
+          <article class="era-row">
+            <div class="era-media">
+              <img src="images/history/era3-chung-hwa-penang.jpg" alt="槟城孔圣庙中华国民型华文中学" loading="lazy">
+              <div class="era-caption">
+                <span data-en="SMJK Chung Hwa Confucian, Penang (est. 1904)">槟城孔圣庙中华国民型华文中学</span>
+                <span>CC BY-SA 4.0 · Cmglee</span>
+              </div>
+            </div>
+            <div class="era-body">
+              <div class="era-meta">
+                <span class="era-badge" data-en="Era 03">第三时代</span>
+                <span class="era-years">1961</span>
+              </div>
+              <h3 class="era-title" data-en="The 1961 Education Act &amp; Secondary School Divergence">教育法令与中学改制分水岭</h3>
+              <p class="era-text" data-en="The Education Act 1961 became a historic watershed for Chinese secondary schools. Schools accepting full government aid converted into Conforming Secondary Schools (SMJK), shifting main instruction to English (later Malay) while retaining Chinese classes; schools declining conversion became self-funded Chinese Independent High Schools (CIS), shaping today's dual landscape.">
+                《1961 年教育法令》成为马来西亚华文中学的历史分水岭。法令规定接受政府津贴的华文中学须改制为以英文（后转为马来文）为主要媒介语的“国民型中学”（华中 SMJK）；选择不改制者则放弃津贴，自力更生转型为“华文独立中学”（独中 CIS），由此形成今日华中与独中并行的独特格局。
+              </p>
+              <div class="era-tags">
+                <span class="era-tag" data-en="1961 Education Act">1961 教育法令</span>
+                <span class="era-tag" data-en="SMJK (Conforming)">改制华中 SMJK</span>
+                <span class="era-tag" data-en="CIS (Independent)">华文独中 CIS</span>
+              </div>
+              <details class="era-details">
+                <summary>
+                  <i class="fas fa-chevron-right chev"></i>
+                  <span data-en="More historical context">展开延伸史实</span>
+                </summary>
+                <div class="era-details-body" data-en="Section 21(2) of the 1961 Act also granted the Education Minister authority to convert vernacular primary schools into national schools. This clause remained a major concern for the Chinese community until it was repealed in the Education Act 1996.">
+                  《1961 年教育法令》中的第 21(2) 条文，亦曾赋予教育部长在适当时候将国民型小学改制为国民小学的权力，长期牵动华社对华小前途的关切，直至 1996 年新法令才正式废除。
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 时代四 -->
+          <article class="era-row reverse">
+            <div class="era-media">
+              <img src="images/history/era4-han-chiang-high-school.jpg" alt="槟城韩江独立中学校园" loading="lazy">
+              <div class="era-caption">
+                <span data-en="Han Chiang High School, Penang (CIS)">槟城韩江独立中学校园</span>
+                <span>CC BY-SA 4.0 · PenangLion</span>
+              </div>
+            </div>
+            <div class="era-body">
+              <div class="era-meta">
+                <span class="era-badge" data-en="Era 04">第四时代</span>
+                <span class="era-years">1973 — 1987</span>
+              </div>
+              <h3 class="era-title" data-en="CIS Revival Movement, UEC &amp; Resilience">独中复兴、统考创办与风雨淬炼</h3>
+              <p class="era-text" data-en="Facing declining enrolment after conversion, Perak pioneers led by Foo Wan Thot sparked the 1973 Independent School Revival Movement. Dong Jiao Zong published the CIS Blueprint, unified curricula, and launched the first Unified Examination Certificate (UEC) in 1975—now recognised by hundreds of universities worldwide. Even through the 1987 Ops Lalang trials, pioneers' resolve deepened society's commitment to diversity.">
+                改制初期独中一度面临生源流失困境。1973 年霹雳州在胡万铎等先贤带动下掀起“独中复兴运动”，董教总同年发表《华文独立中学建议书》并统一课程；1975 年首届“独中统考（UEC）”顺利开考，逐步获全球数百所大学认可。1987 年虽历经“茅草行动”风雨，林晃升、沈慕羽等先贤的坚守更让社会珍视多元包容。
+              </p>
+              <div class="era-tags">
+                <span class="era-tag" data-en="1973 CIS Revival">1973 独中复兴运动</span>
+                <span class="era-tag" data-en="1975 First UEC">1975 首届统考 UEC</span>
+                <span class="era-tag" data-en="1987 Ops Lalang">1987 茅草行动</span>
+              </div>
+              <details class="era-details">
+                <summary>
+                  <i class="fas fa-chevron-right chev"></i>
+                  <span data-en="More historical context">展开延伸史实</span>
+                </summary>
+                <div class="era-details-body" data-en="Administered by Dong Zong's Examination Bureau, the Junior and Senior UEC established an autonomous curriculum and assessment standard, enabling hundreds of thousands of graduates to pursue higher education locally and internationally.">
+                  由董总考试局主办的初中与高中统考，不仅稳定了全国独中的学术水准，也建立起独立自主的中文教材编纂与评核体系，半个世纪以来培育出数十万遍布海内外的各领域人才。
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 时代五 -->
+          <article class="era-row">
+            <div class="era-media">
+              <img src="images/history/era5-southern-uc.jpg" alt="南方大学学院中式牌楼校门" loading="lazy">
+              <div class="era-caption">
+                <span data-en="Southern University College, Johor (est. 1990)">柔佛南方大学学院校门</span>
+                <span>CC BY-SA 4.0 · Chongkian</span>
+              </div>
+            </div>
+            <div class="era-body">
+              <div class="era-meta">
+                <span class="era-badge" data-en="Era 05">第五时代</span>
+                <span class="era-years">1990s — 2000s</span>
+              </div>
+              <h3 class="era-title" data-en="1996 Education Act &amp; Community Tertiary Colleges">1996 教育法令与民办大专“三院”</h3>
+              <p class="era-text" data-en="The Education Act 1996 formally repealed the contentious Section 21(2), reinforcing the legal standing of vernacular primary schools. Meanwhile, the community established three non-profit tertiary institutions—Southern University College (1990), New Era University College (1998), and Han Chiang University College of Communication (1999)—completing a full primary-to-tertiary Chinese education pathway.">
+                《1996 年教育法令》正式废除极具争议的第 21(2) 条文，进一步稳定了多源流小学的法律地位。与此同时，华社秉持民间兴学初心，先后创办南方大学学院（1990）、新纪元大学学院（1998）与韩江传媒大学学院（1999）三所非营利高等学府，补齐从小学、中学到大专的完整华教拼图。
+              </p>
+              <div class="era-tags">
+                <span class="era-tag" data-en="1996 Education Act">1996 教育法令</span>
+                <span class="era-tag" data-en="Section 21(2) Repealed">废除 21(2) 条文</span>
+                <span class="era-tag" data-en="Southern · New Era · Han Chiang">南方 · 新纪元 · 韩江三院</span>
+              </div>
+              <details class="era-details">
+                <summary>
+                  <i class="fas fa-chevron-right chev"></i>
+                  <span data-en="More historical context">展开延伸史实</span>
+                </summary>
+                <div class="era-details-body" data-en="All three community-funded colleges have since been upgraded to University Colleges, expanding affordable higher education pathways for UEC and SPM graduates while advancing Malaysian Chinese studies and teacher training.">
+                  这三所由华社集资创办的“民办三院”陆续升格为大学学院，不仅为独中生与各源流学子拓展本土升学管道，也成为东南亚华人文化研究与华文师资培训的重要基地。
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 时代六 -->
+          <article class="era-row reverse">
+            <div class="era-media">
+              <img src="images/history/era6-sjkc-pea-wha-sabah.jpg" alt="沙巴山打根培华华小校园活动" loading="lazy">
+              <div class="era-caption">
+                <span data-en="SJKC Pea Wha, Sandakan, Sabah — multicultural campus">沙巴山打根培华华小 · 多元共融校园</span>
+                <span>CC BY-SA 3.0 · Uwe Aranas</span>
+              </div>
+            </div>
+            <div class="era-body">
+              <div class="era-meta">
+                <span class="era-badge" data-en="Era 06">第六时代</span>
+                <span class="era-years" data-en="2020s — Present">2020s — 至今</span>
+              </div>
+              <h3 class="era-title" data-en="Multicultural Harmony &amp; Modern Horizons">多元共融与新时代传承</h3>
+              <p class="era-text" data-en="Today, Malaysia's Chinese education landscape spans 1,303 SJKC primary schools, 81 SMJK conforming schools, nationwide SMK Chinese classes, and 63 CIS (60+2+1). Despite lower birth rates and under-enrolled rural schools, non-Chinese enrolment in SJKC has climbed to nearly 20%—testament to how solid discipline and trilingual strengths make Chinese schools a shared national asset.">
+                迈入 2020 年代，马来西亚华文教育已走过二百余年，拥有 1,303 所华小、81 所华中、广布全国的国中华文班以及“60+2+1”共 63 所独中。尽管面对少子化与微型华小挑战，全国华小的非华裔友族生占比已攀升至近 20%，见证华教凭借扎实学风与三语优势，成为各族家长信赖的全民教育资产。
+              </p>
+              <div class="era-tags">
+                <span class="era-tag" data-en="1,303 SJKC · ~20% Non-Chinese">1,303 华小 · 近 20% 友族生</span>
+                <span class="era-tag" data-en="60+2+1 CIS">60+2+1 独中</span>
+                <span class="era-tag" data-en="Trilingual Advantage">三语多元优势</span>
+              </div>
+              <details class="era-details">
+                <summary>
+                  <i class="fas fa-chevron-right chev"></i>
+                  <span data-en="More historical context">展开延伸史实</span>
+                </summary>
+                <div class="era-details-body" data-en="The '60+2+1' count reflects 60 traditional CIS, Foon Yew High School's Kulai (2005) and Seri Alam (2020) branch campuses, plus Chong Hwa High School Kuantan (2012). Encouraging students across SJKC, SMJK, SMK, and CIS to keep learning Mandarin and sit for SPM/UEC Chinese is the finest tribute to this heritage.">
+                  “60+2+1”涵盖 60 所传统独中、宽柔中学古来分校（2005）与至达城分校（2020），以及关丹中华中学（2012）。在新时代，鼓励华小、华中、国中与独中学子持续学好华文、报考 SPM 或统考华文，正是对先贤最好的致敬。
+                </div>
+              </details>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 当代马来西亚华教四大体系一览 -->
+    <section id="systems" class="systems-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-en="AT A GLANCE · 4 SCHOOL TRACKS">一图看懂 · 当代格局</span>
+          <h2 class="section-title" data-en="The Four Pillars of Malaysian Chinese Education">当代马来西亚华教四大体系一览</h2>
+          <p class="section-desc" data-en="A quick visual guide for parents and students to understand SJKC, SMJK, SMK Chinese Classes, and CIS.">许多家长与同学常分不清华中、国中与独中的区别——下面这张升学路径图与对照卡片让您十秒看懂。</p>
+        </div>
+
+        <!-- 定制 SVG 路径一览图 -->
+        <div class="svg-board">
+          <svg viewBox="0 0 960 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="马来西亚华文教育四大体系升学路径图">
+            <!-- Column 1: Primary -->
+            <rect x="16" y="84" width="196" height="116" rx="16" fill="#fff" stroke="#d97706" stroke-width="2.2"/>
+            <rect x="32" y="98" width="66" height="22" rx="11" fill="#fef3c7"/>
+            <text x="65" y="113" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">SJKC</text>
+            <text x="114" y="144" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="16.5" font-weight="900" fill="#0f172a" data-en="Chinese Primary">华文小学（华小）</text>
+            <text x="114" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309" data-en="1,303 Schools">全国 1,303 所</text>
+            <text x="114" y="186" text-anchor="middle" font-size="11" fill="#64748b" data-en="Std 1–6 · Mandarin">一至六年级 · 华语媒介</text>
+
+            <!-- Branching Arrows Primary -> 3 Secondary Tracks -->
+            <path d="M212 142 C252 142, 252 52, 294 52" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <path d="M212 142 L294 142" fill="none" stroke="#059669" stroke-width="2"/>
+            <path d="M212 142 C252 142, 252 232, 294 232" fill="none" stroke="#be123c" stroke-width="2"/>
+
+            <!-- Column 2: 3 Secondary Tracks -->
+            <!-- SMJK -->
+            <rect x="296" y="16" width="352" height="72" rx="14" fill="#fff" stroke="#3b82f6" stroke-width="1.8"/>
+            <rect x="312" y="30" width="56" height="20" rx="10" fill="#dbeafe"/>
+            <text x="340" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">SMJK</text>
+            <text x="378" y="45" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="900" fill="#0f172a" data-en="Conforming Secondary · 81">国民型华文中学 · 81 所</text>
+            <text x="312" y="70" font-size="11.5" fill="#64748b" data-en="Gov-aided · SPM · 5 Mandarin periods/wk">政府资助改制中学 · SPM · 保留华文正课</text>
+
+            <!-- SMK -->
+            <rect x="296" y="106" width="352" height="72" rx="14" fill="#fff" stroke="#10b981" stroke-width="1.8"/>
+            <rect x="312" y="120" width="56" height="20" rx="10" fill="#d1fae5"/>
+            <text x="340" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">SMK</text>
+            <text x="378" y="135" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="900" fill="#0f172a" data-en="SMK Chinese Class (POL)">国中华文班 · 遍布全国</text>
+            <text x="312" y="160" font-size="11.5" fill="#64748b" data-en="National Sec · POL / elective · SPM Chinese">国民中学母语班（POL）或正课 · SPM 华文</text>
+
+            <!-- CIS -->
+            <rect x="296" y="196" width="352" height="72" rx="14" fill="#fff" stroke="#e11d48" stroke-width="1.8"/>
+            <rect x="312" y="210" width="56" height="20" rx="10" fill="#ffe4e6"/>
+            <text x="340" y="224" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">CIS</text>
+            <text x="378" y="225" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="900" fill="#0f172a" data-en="Independent High · 60+2+1">华文独立中学 · 60+2+1 所</text>
+            <text x="312" y="250" font-size="11.5" fill="#64748b" data-en="Community-run · Mandarin · UEC (+ opt. SPM)">民办非营利 · 华语为主 · 统考 UEC / 兼考 SPM</text>
+
+            <!-- Converging Arrows Secondary -> Tertiary -->
+            <path d="M648 52 C686 52, 686 142, 722 142" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <path d="M648 142 L722 142" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <path d="M648 232 C686 232, 686 142, 722 142" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+            <!-- Column 3: Tertiary -->
+            <rect x="724" y="74" width="220" height="136" rx="16" fill="#0f172a"/>
+            <text x="834" y="108" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="16" font-weight="900" fill="#fbbf24" data-en="Higher Education">大专与多元升学</text>
+            <text x="834" y="134" text-anchor="middle" font-size="11.5" fill="#e2e8f0" data-en="• Local Public &amp; Private Unis">• 本地国立与私立大学</text>
+            <text x="834" y="157" text-anchor="middle" font-size="11.5" fill="#e2e8f0" data-en="• 3 Community Univ. Colleges">• 民办三院（南方/新纪元/韩江）</text>
+            <text x="834" y="180" text-anchor="middle" font-size="11.5" fill="#e2e8f0" data-en="• Global Universities">• 全球海内外知名大学</text>
+          </svg>
+        </div>
+
+        <!-- 四大体系精简卡片 -->
+        <div class="systems-grid">
+          <div class="sys-card sys-sjkc">
+            <div class="sys-head">
+              <span class="sys-code">SJKC</span>
+              <span class="sys-count" data-en="1,303 Schools">1,303 所</span>
+            </div>
+            <h3 class="sys-name" data-en="Chinese Primary School">华文小学（华小）</h3>
+            <p class="sys-desc" data-en="Government-aided primary schools teaching core subjects in Mandarin alongside Malay and English, building a solid trilingual foundation.">
+              政府资助国民型小学，以华语为主要教学媒介语，同步学习国语与英语，为孩子打下扎实的三语基础与数理能力。
+            </p>
+            <div class="sys-meta">
+              <span><strong data-en="Medium: ">教学媒介：</strong><span data-en="Mandarin (KSSR)">华语为主（KSSR）</span></span>
+              <span><strong data-en="Highlight: ">核心特色：</strong><span data-en="~20% non-Chinese students">友族生占比近 20%</span></span>
+            </div>
+          </div>
+
+          <div class="sys-card sys-smjk">
+            <div class="sys-head">
+              <span class="sys-code">SMJK</span>
+              <span class="sys-count" data-en="81 Schools">81 所</span>
+            </div>
+            <h3 class="sys-name" data-en="Conforming Secondary">国民型华文中学（华中）</h3>
+            <p class="sys-desc" data-en="Historic Chinese schools that joined the national system in the 1960s, retaining strong Chinese cultural ethos and mandatory weekly Mandarin classes.">
+              1960 年代接受改制的传统华校，纳入国家课程并报考 SPM，普遍维持每周五节华文正课与浓厚中华文化氛围。
+            </p>
+            <div class="sys-meta">
+              <span><strong data-en="Exam: ">主要考试：</strong><span>SPM</span></span>
+              <span><strong data-en="Highlight: ">核心特色：</strong><span data-en="Free tuition · strong Chinese ethos">免学费 · 华校传统深厚</span></span>
+            </div>
+          </div>
+
+          <div class="sys-card sys-smk">
+            <div class="sys-head">
+              <span class="sys-code">SMK / POL</span>
+              <span class="sys-count" data-en="Nationwide">遍布全国</span>
+            </div>
+            <h3 class="sys-name" data-en="SMK Chinese Class">国中华文班</h3>
+            <p class="sys-desc" data-en="Mandarin classes offered inside national secondary schools (as regular electives or Pupils' Own Language classes) so students can continue towards SPM Chinese.">
+              在国民中学体制内开设的华文正课或母语班（POL，满 15 人可申请开班），让广大国中学子得以延续母语学习并报考 SPM 华文。
+            </p>
+            <div class="sys-meta">
+              <span><strong data-en="Exam: ">主要考试：</strong><span data-en="SPM Chinese">SPM 华文科</span></span>
+              <span><strong data-en="Highlight: ">核心特色：</strong><span data-en="Largest base of Chinese teens">承载最多华裔中学生源</span></span>
+            </div>
+          </div>
+
+          <div class="sys-card sys-cis">
+            <div class="sys-head">
+              <span class="sys-code">CIS</span>
+              <span class="sys-count">60+2+1</span>
+            </div>
+            <h3 class="sys-name" data-en="Chinese Independent High">华文独立中学（独中）</h3>
+            <p class="sys-desc" data-en="Community-funded non-profit 6-year secondary schools teaching mainly in Mandarin under Dong Zong's unified curriculum, leading to the internationally recognised UEC.">
+              华社民办非营利六年制中学，采董总统一课程并以华语为主要媒介语，报考获全球数百所高校认可的高中统考（UEC）。
+            </p>
+            <div class="sys-meta">
+              <span><strong data-en="Exam: ">主要考试：</strong><span data-en="UEC (some also take SPM)">统考 UEC（部分兼考 SPM）</span></span>
+              <span><strong data-en="Highlight: ">核心特色：</strong><span data-en="Complete mother-tongue track">完整母语中学教育</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 温润致敬结语与图源合规声明 -->
+    <section id="credits" class="closing-section">
+      <div class="container">
+        <div class="tribute-box">
+          <p class="tribute-quote" data-en="“Passing the Torch, Keeping Our Heritage Alive.”">“薪火相传，弦歌不辍。”</p>
+          <p class="tribute-text" data-en="Understanding the two-century journey behind every Chinese classroom in Malaysia reminds us why learning Mandarin well matters. At Lim Mandarin Academy, we are honoured to walk alongside today's students across SJKC, SMJK, SMK, and CIS.">
+            读懂马来西亚华教二百余年的来时路，便更懂今日每一堂华文课背后所承载的温度与重量。无论孩子就读华小、华中、国中或独中，林老师华文补习（LMA）愿以严谨而温暖的教学，陪伴新一代学子把华文学扎实、走更远。
+          </p>
+          <div class="cta-row">
+            <a href="index.html" class="btn-dark">
+              <i class="fas fa-arrow-left"></i>
+              <span data-en="Back to Home">返回官网首页</span>
+            </a>
+            <a href="resources.html" class="btn-amber">
+              <i class="fas fa-book-open"></i>
+              <span data-en="Explore Free Study Resources">浏览免费华文学习资料</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="credits-box">
+          <div class="credits-title">
+            <i class="fas fa-balance-scale" style="color:#b45309;"></i>
+            <span data-en="Historical References &amp; Image Licensing (Public Domain / Creative Commons)">史料参考与图片版权说明（全部采用公有领域 / Wikimedia Commons 合法授权图片与原创 SVG）</span>
+          </div>
+          <ul class="credits-list">
+            <li data-en="Data sources: Dong Zong (United Chinese School Committees' Association), Jiao Zong (United Chinese School Teachers' Association), and Ministry of Education Malaysia public statistics (2024–2026).">数据参考：马来西亚华校董事联合会总会（董总）、马来西亚华校教师会总会（教总）及教育部公开统计资料（2024–2026）。</li>
+            <li>Era 1: <em>Chung Ling High School, Penang, 1935</em> — Public Domain, via Wikimedia Commons.</li>
+            <li>Era 3: <em>Penang Chung Hwa Confucian High School</em> — Cmglee, CC BY-SA 4.0, via Wikimedia Commons.</li>
+            <li>Era 4: <em>Han Chiang High School, Penang</em> — CW Tan (PenangLion), CC BY-SA 4.0, via Wikimedia Commons.</li>
+            <li>Era 5: <em>Southern University College</em> — Chongkian, CC BY-SA 4.0, via Wikimedia Commons.</li>
+            <li>Era 6: <em>Sandakan Sabah SJKC Pea Wha</em> — CEphoto, Uwe Aranas, CC BY-SA 3.0, via Wikimedia Commons.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
         <span style="color:#fff;font-weight:700;font-size:17px;">Lim Mandarin Academy (LMA)</span>
-        <p style="font-size:12px;color:#64748b;margin-top:4px;">© 2027 Lim Mandarin Academy. 保留所有权利</p>
+        <p style="font-size:12px;color:#64748b;margin-top:4px;" data-en="© 2027 Lim Mandarin Academy. All rights reserved.">© 2027 Lim Mandarin Academy. 保留所有权利</p>
       </div>
       <div class="footer-right">
-        <p style="font-size:12px;color:#94a3b8;">官方咨询专线 WhatsApp：014-6397564</p>
-        <p style="font-size:12px;color:#64748b;margin-top:2px;">以严谨体系成就学术高度，以人文情怀滋养学子心灵</p>
+        <p style="font-size:12px;color:#94a3b8;" data-en="Official WhatsApp Enquiry: 014-6397564">官方咨询专线 WhatsApp：014-6397564</p>
+        <p style="font-size:12px;color:#64748b;margin-top:2px;" data-en="Achieving academic excellence through rigour, nurturing young minds with warmth.">以严谨体系成就学术高度，以人文情怀滋养学子心灵</p>
       </div>
     </div>
   </footer>
@@ -296,7 +1087,7 @@
   <!-- 右下角悬浮 WhatsApp 咨询 -->
   <a href="https://wa.me/60146023321?text=你好林老师，我想咨询2027年华文补习课程" target="_blank" class="float-wa">
     <i class="fab fa-whatsapp" style="font-size:22px;"></i>
-    <span class="wa-text">咨询</span>
+    <span class="wa-text" data-en="Chat">咨询</span>
   </a>
 
   <script>
@@ -322,77 +1113,30 @@
     }
 
     window.currentLang = 'zh';
-    const ZH_EN_MAP = {
-      '林老师华文补习': 'Lim Mandarin Academy',
-      '官网首页': 'Home',
-      '课程体系': 'Courses',
-      '上课时间': 'Timetable',
-      '师资团队': 'Teachers',
-      '真实口碑': 'Reviews',
-      '常见问答': 'FAQ',
-      '学习资料': 'Resources',
-      '华教历史': 'Chinese Ed',
-      '报名': 'Enrol',
-      '🏠 官网首页': '🏠 Home',
-      '📚 课程体系': '📚 Courses',
-      '📅 上课时间': '📅 Timetable',
-      '👨‍🏫 师资团队': '👨‍🏫 Teachers',
-      '⭐ 真实口碑': '⭐ Reviews',
-      '❓ 常见问答': '❓ FAQ',
-      '📂 学习资料': '📂 Resources',
-      '📜 华教历史': '📜 Chinese Ed',
-      '专题整理中 · 敬请期待': 'In Progress · Coming Soon',
-      '马来西亚华教历史': 'History of Chinese Education in Malaysia',
-      '“薪火相传，弦歌不辍。”': '“Passing the Torch, Keeping Our Heritage Alive.”',
-      '本专栏正在精心梳理马来西亚华文教育二百余年的风雨历程、重要先贤与关键节点，期盼让每一位学子在学习华文的同时，看见母语背后的温度与根脉。': 'We are carefully compiling over two centuries of Malaysian Chinese education history—honouring the pioneers and milestones behind the language we teach today.',
-      '第一篇 · 筹备中': 'Chapter 1 · Upcoming',
-      '私塾萌芽与早期华校': 'Early Academies & First Chinese Schools',
-      '从五福书院到各地华文小学的创办，回望南来先贤兴学办校的初心。': 'From early community schools to the founding of Chinese primary schools across Malaya.',
-      '第二篇 · 筹备中': 'Chapter 2 · Upcoming',
-      '风云岁月与华教坚守': 'Resilience & Safeguarding Mother-Tongue Education',
-      '华教先辈力争母语教育平等地位，守护华小、华中与独中火种的关键历程。': 'Key milestones where pioneers stood firm to preserve SJKC, SMJK, and CIS institutions.',
-      '第三篇 · 筹备中': 'Chapter 3 · Upcoming',
-      '当代传承与时代新章': 'Modern Heritage & A New Chapter',
-      '华文教育在新时代的蓬勃发展，以及年轻一代如何接过文化传承的接力棒。': 'How Chinese education thrives today and how the next generation carries the torch forward.',
-      '返回官网首页': 'Back to Home',
-      '© 2027 Lim Mandarin Academy. 保留所有权利': '© 2027 Lim Mandarin Academy. All rights reserved.',
-      '官方咨询专线 WhatsApp：014-6397564': 'Official WhatsApp Enquiry: 014-6397564',
-      '以严谨体系成就学术高度，以人文情怀滋养学子心灵': 'Achieving academic excellence through rigour, nurturing young minds with warmth.',
-      '咨询': 'Chat'
-    };
+    let capturedEnNodes = false;
 
-    const originalNodes = [];
-    let captured = false;
-    function captureNodes() {
-      if (captured) return;
-      captured = true;
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-      let node;
-      while ((node = walker.nextNode())) {
-        if (!node.parentElement) continue;
-        if (['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)) continue;
-        const trimmed = node.nodeValue.trim();
-        if (trimmed && Object.prototype.hasOwnProperty.call(ZH_EN_MAP, trimmed)) {
-          originalNodes.push({ node, raw: node.nodeValue, trimmed });
-        }
-      }
+    function captureBilingualElements() {
+      if (capturedEnNodes) return;
+      capturedEnNodes = true;
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.setAttribute('data-zh', el.textContent);
+      });
     }
 
     window.applyLanguage = function (lang) {
-      captureNodes();
+      captureBilingualElements();
       window.currentLang = lang;
       document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
       document.title = lang === 'en'
-        ? 'History of Chinese Education | Lim Mandarin Academy'
-        : '华教历史 | 林老师华文补习 Lim Mandarin Academy';
-      originalNodes.forEach(item => {
-        if (lang === 'en') {
-          const l = item.raw.match(/^\s*/)[0], r = item.raw.match(/\s*$/)[0];
-          item.node.nodeValue = l + ZH_EN_MAP[item.trimmed] + r;
-        } else {
-          item.node.nodeValue = item.raw;
-        }
+        ? 'History of Chinese Education in Malaysia | Lim Mandarin Academy'
+        : '马来西亚华教历史 | 林老师华文补习 Lim Mandarin Academy';
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = lang === 'en'
+          ? el.getAttribute('data-en')
+          : el.getAttribute('data-zh');
       });
+
       const lbl = document.getElementById('lang-toggle-label');
       if (lbl) lbl.textContent = lang === 'en' ? '中文' : 'EN';
       try { localStorage.setItem('lma_lang', lang); } catch (e) {}
