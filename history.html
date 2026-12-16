@@ -504,6 +504,7 @@
       padding: 16px 18px;
       box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.06);
     }
+    .state-card:only-child { grid-column: 1 / -1; }
     .state-card.hidden-state { display: none; }
     .state-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -541,6 +542,32 @@
     .school-year {
       font-size: 12.5px; font-weight: 700; color: #b45309;
       font-variant-numeric: tabular-nums; flex-shrink: 0;
+    }
+    .school-year.unknown {
+      font-weight: 500; color: #94a3b8; font-size: 11.5px;
+    }
+    .school-district {
+      font-size: 11px; font-weight: 600; color: #475569;
+      background: #f1f5f9; padding: 2px 7px; border-radius: 6px;
+      flex-shrink: 0; white-space: nowrap;
+    }
+    .sjkc-state-bar {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 16px;
+    }
+    .sjkc-pill {
+      padding: 6px 12px; border-radius: 9999px;
+      font-size: 12px; font-weight: 600;
+      background: #fff; color: #475569; border: 1px solid #cbd5e1;
+      transition: all 0.15s;
+    }
+    .sjkc-pill:hover { border-color: #d97706; color: #92400e; }
+    .sjkc-pill.active {
+      background: #fef3c7; color: #92400e; border-color: #f59e0b; font-weight: 700;
+    }
+    .sjkc-status {
+      font-size: 12.5px; color: #64748b; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
     .dir-note {
       margin-top: 16px;
@@ -721,7 +748,7 @@
           <a href="#stats" data-en="Key Figures">核心数据</a>
           <a href="#timeline" data-en="Six Historical Eras">六大时代时间轴</a>
           <a href="#systems" data-en="Four School Tracks">当代四大体系一览</a>
-          <a href="#directory" data-en="CIS &amp; SMJK Directory">全国独中与华中名录</a>
+          <a href="#directory" data-en="School Directory">全国独中华中华小名录</a>
           <a href="#credits" data-en="Sources &amp; Credits">史料与图源致谢</a>
         </div>
       </div>
@@ -1154,13 +1181,13 @@
       </div>
     </section>
 
-    <!-- 全国独中（63所）与华中（81所）完整名录 -->
+    <!-- 全国独中（63所）、华中（81所）与华小（1,300+所）完整名录 -->
     <section id="directory" class="directory-section">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow" data-en="COMPLETE DIRECTORY · BY STATE &amp; FOUNDING YEAR">完整名录 · 按州属与最早创校年份</span>
-          <h2 class="section-title" data-en="Malaysia CIS (63) &amp; SMJK (81) School Directory">马来西亚全国独中与华中名录</h2>
-          <p class="section-desc" data-en="Vertical state-by-state lists of all 60+2+1 Chinese Independent High Schools and 81 Conforming Secondary Schools, labelled with their earliest founding year.">按州属分类、精简竖直列出全马 60+2+1 所华文独立中学与 81 所国民型华文中学（华中），并标注各校最早创校年份，方便检索与对照。</p>
+          <h2 class="section-title" data-en="Malaysia CIS, SMJK &amp; SJKC School Directory">马来西亚全国独中、华中与华小名录</h2>
+          <p class="section-desc" data-en="Vertical state-by-state lists of all 60+2+1 CIS, 81 SMJK, and 1,300+ SJKC schools across Malaysia, with founding years and districts.">按州属分类、精简竖直列出全马 60+2+1 所独中、81 所华中及 1,300+ 所华小；华小附县区及已核实创校年份（未录年份标为「年份不详」）。</p>
         </div>
 
         <div class="dir-controls">
@@ -1173,10 +1200,14 @@
               <span data-en="Conforming Secondary (SMJK)">国民型华文中学（华中）</span>
               <span class="tab-pill">81</span>
             </button>
+            <button type="button" class="dir-tab" data-target="panel-sjkc" onclick="switchDirTab('panel-sjkc', this)">
+              <span data-en="Chinese Primary (SJKC)">华文小学（华小）</span>
+              <span class="tab-pill">1,300+</span>
+            </button>
           </div>
           <div class="dir-search-wrap">
             <i class="fas fa-search"></i>
-            <input id="dir-search-input" type="text" class="dir-search" placeholder="搜索校名、州属或年份…" oninput="filterDirectory(this.value)">
+            <input id="dir-search-input" type="text" class="dir-search" placeholder="搜索校名、州属、县区或年份…" oninput="filterDirectory(this.value)">
           </div>
         </div>
 
@@ -1190,8 +1221,15 @@
           <div id="empty-smjk" class="dir-empty" data-en="No matching conforming schools found.">未找到符合条件的华中。</div>
         </div>
 
-        <p class="dir-note" data-en="Note: Years shown reflect each school's earliest documented founding year (including parent/primary origins). Secondary department or conversion years for century-old schools may be later.">
-          注：创校年份统一按各校公开校史之最早创校（含母校/总校）年份整理；部分百年名校之中学部创办或 1962 年改制年份较晚。
+        <div id="panel-sjkc" class="dir-panel">
+          <div id="sjkc-state-bar" class="sjkc-state-bar"></div>
+          <div id="sjkc-status" class="sjkc-status"></div>
+          <div id="grid-sjkc" class="dir-grid"></div>
+          <div id="empty-sjkc" class="dir-empty" data-en="No matching Chinese primary schools found.">未找到符合条件的华小。</div>
+        </div>
+
+        <p class="dir-note" data-en="Note: Years reflect each school's earliest documented founding year where publicly verified; SJKC schools without publicly verified founding years are marked N/A (district shown).">
+          注：独中与华中创校年份按公开校史最早创校年份整理；全国华小数量庞大，有公开校史依据者已补入创校年份，暂无公开统一记录者标注「年份不详」并附所在县区。
         </p>
       </div>
     </section>
@@ -1444,14 +1482,117 @@
       }).join('');
     }
 
+    let SJKC_DATA = null;
+    let sjkcActiveState = '吉隆坡';
+    let sjkcLoading = false;
+
+    async function ensureSjkcLoaded() {
+      if (SJKC_DATA) {
+        renderSjkcView();
+        return;
+      }
+      if (sjkcLoading) return;
+      sjkcLoading = true;
+      const statusEl = document.getElementById('sjkc-status');
+      if (statusEl) statusEl.textContent = window.currentLang === 'en' ? 'Loading 1,300+ SJKC directory…' : '正在加载全马 1,300+ 所华小名录…';
+      try {
+        const res = await fetch('data/sjkc.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        SJKC_DATA = await res.json();
+        renderSjkcPills();
+        renderSjkcView();
+      } catch (err) {
+        if (statusEl) statusEl.textContent = window.currentLang === 'en' ? 'Failed to load SJKC list. Please refresh.' : '华小名录加载失败，请刷新重试。';
+      } finally {
+        sjkcLoading = false;
+      }
+    }
+
+    function renderSjkcPills() {
+      const bar = document.getElementById('sjkc-state-bar');
+      if (!bar || !SJKC_DATA) return;
+      const isEn = window.currentLang === 'en';
+      const total = SJKC_DATA.reduce((a, g) => a + g.schools.length, 0);
+      const pills = SJKC_DATA.map(g => {
+        const active = sjkcActiveState === g.state ? ' active' : '';
+        const label = isEn ? `${g.stateEn} (${g.schools.length})` : `${g.state} (${g.schools.length})`;
+        return `<button type="button" class="sjkc-pill${active}" onclick="selectSjkcState('${g.state}')">${label}</button>`;
+      });
+      const allActive = sjkcActiveState === 'ALL' ? ' active' : '';
+      pills.push(`<button type="button" class="sjkc-pill${allActive}" onclick="selectSjkcState('ALL')">${isEn ? `All States (${total})` : `全部州属 (${total})`}</button>`);
+      bar.innerHTML = pills.join('');
+    }
+
+    window.selectSjkcState = function (st) {
+      sjkcActiveState = st;
+      renderSjkcPills();
+      renderSjkcView();
+    };
+
+    function renderSjkcView() {
+      if (!SJKC_DATA) return;
+      const grid = document.getElementById('grid-sjkc');
+      const empty = document.getElementById('empty-sjkc');
+      const statusEl = document.getElementById('sjkc-status');
+      if (!grid) return;
+
+      const inp = document.getElementById('dir-search-input');
+      const q = (inp ? inp.value : '').trim().toLowerCase();
+      const isEn = window.currentLang === 'en';
+      const unknownTxt = isEn ? 'N/A' : '年份不详';
+
+      const groupsToShow = q ? SJKC_DATA : (sjkcActiveState === 'ALL' ? SJKC_DATA : SJKC_DATA.filter(g => g.state === sjkcActiveState));
+      let totalShown = 0;
+      const cardsHtml = [];
+
+      groupsToShow.forEach(group => {
+        let localIdx = 1;
+        const rows = [];
+        group.schools.forEach(([name, yr, dist]) => {
+          const displayName = name.startsWith(group.state) ? name : (group.state + name);
+          const searchHay = `${group.state} ${group.stateEn} ${name} ${displayName} ${yr || '年份不详'} ${dist}`.toLowerCase();
+          if (!q || searchHay.includes(q)) {
+            const yrHtml = yr
+              ? `<span class="school-year">${yr}</span>`
+              : `<span class="school-year unknown">${unknownTxt}</span>`;
+            const distHtml = dist ? `<span class="school-district">${dist}</span>` : '';
+            rows.push(`<li class="school-item"><span class="school-idx">${localIdx}</span><span class="school-name">${displayName}</span>${yrHtml}${distHtml}</li>`);
+            totalShown++;
+          }
+          localIdx++;
+        });
+        if (rows.length > 0) {
+          const stateTitle = isEn ? `${group.stateEn} (${group.state})` : group.state;
+          const countTxt = isEn ? `${rows.length} ${rows.length === 1 ? 'school' : 'schools'}` : `${rows.length} 所`;
+          cardsHtml.push(`<div class="state-card"><div class="state-head"><span class="state-name">${stateTitle}</span><span class="state-count">${countTxt}</span></div><ol class="school-list">${rows.join('')}</ol></div>`);
+        }
+      });
+
+      grid.innerHTML = cardsHtml.join('');
+      if (empty) empty.style.display = totalShown === 0 ? 'block' : 'none';
+      if (statusEl) {
+        if (q) {
+          statusEl.textContent = isEn ? `Found ${totalShown} matching SJKC schools across all states.` : `全马共找到 ${totalShown} 所符合条件的华小。`;
+        } else if (sjkcActiveState === 'ALL') {
+          statusEl.textContent = isEn ? `Showing all ${totalShown} SJKC schools nationwide.` : `当前显示全马全部 ${totalShown} 所华小（含搬迁/分校记录）。`;
+        } else {
+          statusEl.textContent = isEn ? `Showing ${totalShown} SJKC schools in selected state. Type in search box to search nationwide.` : `当前显示所选州属共 ${totalShown} 所华小；在搜索框输入关键词可一次检索全马华小。`;
+        }
+      }
+    }
+
     window.switchDirTab = function (panelId, btn) {
       document.querySelectorAll('.dir-tab').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.dir-panel').forEach(p => p.classList.remove('active'));
       if (btn) btn.classList.add('active');
       const panel = document.getElementById(panelId);
       if (panel) panel.classList.add('active');
-      const inp = document.getElementById('dir-search-input');
-      if (inp) filterDirectory(inp.value);
+      if (panelId === 'panel-sjkc') {
+        ensureSjkcLoaded();
+      } else {
+        const inp = document.getElementById('dir-search-input');
+        if (inp) filterDirectory(inp.value);
+      }
     };
 
     window.filterDirectory = function (query) {
@@ -1473,6 +1614,7 @@
         });
         if (empty) empty.style.display = visibleCards === 0 ? 'block' : 'none';
       });
+      if (SJKC_DATA) renderSjkcView();
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1482,7 +1624,11 @@
       window.applyLanguage = function (lang) {
         origApply(lang);
         const inp = document.getElementById('dir-search-input');
-        if (inp) inp.placeholder = lang === 'en' ? 'Search school, state, or year…' : '搜索校名、州属或年份…';
+        if (inp) inp.placeholder = lang === 'en' ? 'Search school, state, district, or year…' : '搜索校名、州属、县区或年份…';
+        if (SJKC_DATA) {
+          renderSjkcPills();
+          renderSjkcView();
+        }
       };
       try {
         if (localStorage.getItem('lma_lang') === 'en') window.applyLanguage('en');
