@@ -93,6 +93,13 @@
       .desktop-nav { display: flex; }
       .btn-menu, .mobile-menu { display: none !important; }
     }
+    /* 9 项导航：中等宽度自动收紧，保持单行 */
+    @media (min-width: 768px) and (max-width: 1099px) {
+      .desktop-nav { gap: clamp(5px, calc((100vw - 768px) / 33 + 5px), 14px); font-size: 12.5px; letter-spacing: -0.02em; }
+    }
+    @media (min-width: 768px) and (max-width: 900px) {
+      .desktop-nav { font-size: 12px; }
+    }
 
     /* Main Container */
     .history-main {
@@ -527,7 +534,7 @@
 </head>
 <body>
 
-  <!-- 顶部导航栏（保留 8 个四字统一导航、42x42 Logo、双行品牌名与手机单行防折断锁） -->
+  <!-- 顶部导航栏（保留 9 个四字统一导航、42x42 Logo、双行品牌名与手机单行防折断锁） -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand-link">
@@ -549,6 +556,7 @@
         <a href="index.html#faq-section" data-en="FAQ">常见问答</a>
         <a href="resources.html" data-en="Resources">学习资料</a>
         <a href="history.html" class="nav-active" data-en="Chinese Ed">华教历史</a>
+        <a href="more.html" data-en="More">其他内容</a>
       </nav>
 
       <div class="header-actions">
@@ -571,6 +579,7 @@
       <a href="index.html#faq-section" data-en="❓ FAQ">❓ 常见问答</a>
       <a href="resources.html" data-en="📂 Resources">📂 学习资料</a>
       <a href="history.html" class="nav-active" data-en="📜 Chinese Ed">📜 华教历史</a>
+      <a href="more.html" data-en="🧩 More">🧩 其他内容</a>
     </div>
   </header>
 

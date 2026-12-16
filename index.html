@@ -202,6 +202,15 @@
       }
     }
   </style>
+  <style>
+    /* 9 项导航：中等宽度自动收紧，保持单行 */
+    @media (min-width: 768px) and (max-width: 1099px) {
+      .lma-desktop-nav { gap: clamp(5px, calc((100vw - 768px) / 33 + 5px), 14px) !important; font-size: 12.5px !important; letter-spacing: -0.02em; }
+    }
+    @media (min-width: 768px) and (max-width: 900px) {
+      .lma-desktop-nav { font-size: 12px !important; }
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-heiti antialiased selection:bg-amber-200">
 
@@ -222,7 +231,7 @@
           </div>
         </div>
         
-        <div class="hidden md:flex items-center font-medium text-slate-600 shrink-0" style="gap: 14px; font-size: 13px;">
+        <div class="lma-desktop-nav hidden md:flex items-center font-medium text-slate-600 shrink-0" style="gap: 14px; font-size: 13px;">
           <a href="index.html" class="nav-link-item text-amber-600 font-bold transition">官网首页</a>
           <a href="#courses-section" class="nav-link-item hover:text-amber-600 transition">课程体系</a>
           <a href="#timetable-section" class="nav-link-item hover:text-amber-600 transition">上课时间</a>
@@ -231,6 +240,7 @@
           <a href="#faq-section" class="nav-link-item hover:text-amber-600 transition">常见问答</a>
           <a href="resources.html" class="nav-link-item hover:text-amber-600 transition">学习资料</a>
           <a href="history.html" class="nav-link-item hover:text-amber-600 transition">华教历史</a>
+          <a href="more.html" class="nav-link-item hover:text-amber-600 transition">其他内容</a>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
@@ -254,6 +264,7 @@
         <a href="#faq-section" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-600">❓ 常见问答</a>
         <a href="resources.html" class="block py-1.5 hover:text-amber-600">📂 学习资料</a>
         <a href="history.html" class="block py-1.5 hover:text-amber-600">📜 华教历史</a>
+        <a href="more.html" class="block py-1.5 hover:text-amber-600">🧩 其他内容</a>
       </div>
     </header>
 
@@ -1443,6 +1454,7 @@
       '常见问答': 'FAQ',
       '学习资料': 'Resources',
       '华教历史': 'Chinese Ed',
+      '其他内容': 'More',
       '报名': 'Enrol',
       '🏠 官网首页': '🏠 Home',
       '📚 课程体系': '📚 Courses',
@@ -1452,6 +1464,7 @@
       '❓ 常见问答': '❓ FAQ',
       '📂 学习资料': '📂 Resources',
       '📜 华教历史': '📜 Chinese Ed',
+      '🧩 其他内容': '🧩 More',
       '全线上课程': '100% Online Classes',
       '华文教学': 'Chinese Tuition',
       '中小学补习': 'Primary & Secondary Academy',
