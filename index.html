@@ -79,9 +79,9 @@
         font-size: 9px !important;
         padding: 2px 4px !important;
       }
-      #schedule-colgroup col:nth-child(1) { width: 42% !important; }
-      #schedule-colgroup col:nth-child(2) { width: 38% !important; }
-      #schedule-colgroup col:nth-child(3) { width: 20% !important; }
+      #schedule-colgroup col:nth-child(1) { width: 39% !important; }
+      #schedule-colgroup col:nth-child(2) { width: 36% !important; }
+      #schedule-colgroup col:nth-child(3) { width: 25% !important; }
     }
 
     /* 16:9 响应式视频容器 */
@@ -201,6 +201,145 @@
         padding-left: 0;
       }
     }
+
+    /* 时间表行内报名胶囊按钮 */
+    .tt-enrol-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .tt-enrol-btn:hover {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+      transform: translateY(-1px);
+    }
+    @media (max-width: 767px) {
+      .tt-enrol-btn {
+        font-size: 10px;
+        padding: 2px 7px;
+      }
+    }
+
+    /* 分类报名弹窗 */
+    .enrol-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .enrol-modal-backdrop.open {
+      display: flex;
+    }
+    .enrol-modal-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+      border: 1px solid #e2e8f0;
+    }
+    .enrol-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+    }
+    .enrol-form-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .enrol-form-item:hover {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
+    }
+    .enrol-form-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 页脚纯 Icon 社媒栏 */
+    .social-icon-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .social-icon-bar {
+        justify-content: flex-end;
+      }
+    }
+    .social-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.18s ease;
+    }
+    .social-icon-btn:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      border-color: transparent;
+    }
+    .social-icon-btn.soc-yt:hover { background: #ef4444; }
+    .social-icon-btn.soc-tg:hover { background: #0ea5e9; }
+    .social-icon-btn.soc-ig:hover { background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6); }
+    .social-icon-btn.soc-fb:hover { background: #2563eb; }
+    .social-icon-btn.soc-tt:hover { background: #020618; border-color: #475569; }
+    .social-icon-btn.soc-th:hover { background: #020618; border-color: #475569; }
+
+    /* 页脚底部留白，防止左下 EN 与右下咨询悬浮钮遮挡 */
+    .lma-footer-safe {
+      padding-bottom: 5.5rem !important;
+    }
   </style>
   <style>
     /* 9 项导航：中等宽度自动收紧，保持单行 */
@@ -244,10 +383,10 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <a href="https://wa.me/60146023321?text=你好，我想咨询2027年LMA全线上课程详情" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium shadow-sm flex items-center gap-1 sm:gap-2 lock-nowrap">
-            <i class="fab fa-whatsapp text-sm sm:text-base"></i>
+          <button type="button" onclick="openEnrolModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium shadow-sm flex items-center gap-1 sm:gap-2 lock-nowrap cursor-pointer">
+            <i class="fas fa-pen-to-square text-sm sm:text-base"></i>
             <span>报名</span>
-          </a>
+          </button>
 
           <button onclick="toggleMobileMenu()" class="md:hidden bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-2 rounded-xl text-sm" title="手机端导航菜单">
             <i class="fas fa-bars"></i>
@@ -394,7 +533,7 @@
           <div>
             <div class="text-2xl sm:text-3xl font-black text-amber-600 tracking-tight mb-2">小学</div>
             <h3 class="text-lg font-bold text-slate-900">六年级华语 &amp; 科学 &amp; 历史</h3>
-            <p class="text-xs text-slate-500 mt-1">稳固基础 · 提前接轨中学语文与思维</p>
+            <p class="text-xs text-slate-500 mt-1">稳固基础 · 提前接轨中学</p>
             <hr class="my-4 border-slate-100">
             <ul class="space-y-2 text-xs text-slate-600">
               <li class="flex items-start gap-2">
@@ -459,7 +598,7 @@
           <div>
             <div class="text-2xl sm:text-3xl font-black text-amber-600 tracking-tight mb-2">高中</div>
             <h3 class="text-lg font-bold text-slate-900">国高中华文 &amp; 英文 &amp; 生物</h3>
-            <p class="text-xs text-slate-500 mt-1">全面对标 SPM 最新评卷准则 · 冲刺</p>
+            <p class="text-xs text-slate-500 mt-1">全面对标 SPM 最新评卷准则</p>
             <hr class="my-4 border-slate-100">
             <ul class="space-y-2 text-xs text-slate-600">
               <li class="flex items-start gap-2">
@@ -495,7 +634,7 @@
           <div>
             <div class="text-2xl sm:text-3xl font-black text-amber-600 tracking-tight mb-2">1对1/2</div>
             <h3 class="text-lg font-bold text-slate-900">1v1 针对性教学</h3>
-            <p class="text-xs text-slate-500 mt-1">一对一弱项诊断 · 专属进阶教学方案</p>
+            <p class="text-xs text-slate-500 mt-1">一对一弱项诊断</p>
             <hr class="my-4 border-slate-100">
             <ul class="space-y-2 text-xs text-slate-600">
               <li class="flex items-start gap-2">
@@ -545,57 +684,57 @@
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <table class="compact-mobile-table w-full text-left text-sm border-collapse" id="schedule-table" style="table-layout: fixed;">
             <colgroup id="schedule-colgroup">
-              <col style="width: 42%;">
+              <col style="width: 40%;">
               <col style="width: 36%;">
-              <col style="width: 22%;">
+              <col style="width: 24%;">
             </colgroup>
             <thead id="schedule-head" class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase font-semibold">
               <tr>
                 <th class="p-3 sm:p-4 text-center">课程项目</th>
                 <th class="p-3 sm:p-4 text-center">上课时段</th>
-                <th class="p-3 sm:p-4 text-center">老师/备注</th>
+                <th class="p-3 sm:p-4 text-center">老师 / 报名</th>
               </tr>
             </thead>
             <tbody id="schedule-body" class="divide-y divide-slate-100 text-slate-700">
               <!-- 六年级 Std 6 (4班) -->
-              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语理解</td><td class="p-3 sm:p-4 text-center">周二 Tue 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">黄老师</td></tr>
-              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>科学</td><td class="p-3 sm:p-4 text-center">周三 Wed 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语作文</td><td class="p-3 sm:p-4 text-center">周四 Thurs 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">黄老师</td></tr>
-              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>历史</td><td class="p-3 sm:p-4 text-center">周五 Fri 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语理解</td><td class="p-3 sm:p-4 text-center">周二 Tue 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center"><div>黄老师</div><a href="https://forms.gle/XxEF3R4WCDTPhpet8" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>科学</td><td class="p-3 sm:p-4 text-center">周三 Wed 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center"><div>林老师</div><a href="https://forms.gle/XxEF3R4WCDTPhpet8" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>华语作文</td><td class="p-3 sm:p-4 text-center">周四 Thurs 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center"><div>黄老师</div><a href="https://forms.gle/XxEF3R4WCDTPhpet8" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="std6" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">六年级 Std 6<br>历史</td><td class="p-3 sm:p-4 text-center">周五 Fri 4:00-5:15PM</td><td class="p-3 sm:p-4 text-center"><div>魏老师</div><a href="https://forms.gle/XxEF3R4WCDTPhpet8" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
 
               <!-- 独中初一 Junior 1 (1班) -->
-              <tr data-group="j1" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #fef3c7; text-align: center;">独中初一 Junior 1<br>华文</td><td class="p-3 sm:p-4 text-center">周六 Sat 6:30-8:00PM</td><td class="p-3 sm:p-4 text-center">石老师</td></tr>
+              <tr data-group="j1" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #fef3c7; text-align: center;">独中初一 Junior 1<br>华文</td><td class="p-3 sm:p-4 text-center">周六 Sat 6:30-8:00PM</td><td class="p-3 sm:p-4 text-center"><div>石老师</div><a href="https://forms.gle/Rg9wMuhSKZaENzpYA" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
 
               <!-- 国中 Form 1 中一 (4班) -->
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">周二 Tue 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>华文中班</td><td class="p-3 sm:p-4 text-center">周四 Thurs 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>科学 Sci</td><td class="p-3 sm:p-4 text-center">周五 Fri 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">俞老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>华文大班</td><td class="p-3 sm:p-4 text-center">周六 Sat 6:00-7:15PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">周二 Tue 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center"><div>魏老师</div><a href="https://forms.gle/vXE5j4KjKTp65K619" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>华文中班</td><td class="p-3 sm:p-4 text-center">周四 Thurs 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center"><div>林老师</div><a href="https://forms.gle/TUtrYzc7NkSQ6HSTA" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>科学 Sci</td><td class="p-3 sm:p-4 text-center">周五 Fri 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center"><div>俞老师</div><a href="https://forms.gle/j7hVmTMSKt7PsBDT6" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中一 F1<br>华文大班</td><td class="p-3 sm:p-4 text-center">周六 Sat 6:00-7:15PM</td><td class="p-3 sm:p-4 text-center"><div>林老师</div><a href="https://forms.gle/TUtrYzc7NkSQ6HSTA" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
 
               <!-- 国中 Form 2 中二 (3班) -->
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>华文 BC</td><td class="p-3 sm:p-4 text-center">周一 Mon 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">陈老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">周四 Thurs 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>华文 BC</td><td class="p-3 sm:p-4 text-center">周五 Fri 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>华文 BC</td><td class="p-3 sm:p-4 text-center">周一 Mon 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center"><div>陈老师</div><a href="https://forms.gle/TUtrYzc7NkSQ6HSTA" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">周四 Thurs 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center"><div>魏老师</div><a href="https://forms.gle/vXE5j4KjKTp65K619" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #edf1f1; text-align: center;">国中二 F2<br>华文 BC</td><td class="p-3 sm:p-4 text-center">周五 Fri 8:30-10:00PM</td><td class="p-3 sm:p-4 text-center"><div>林老师</div><a href="https://forms.gle/TUtrYzc7NkSQ6HSTA" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
 
               <!-- 国中 Form 3 中三 (3班) -->
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>华文大班</td><td class="p-3 sm:p-4 text-center">周一 Mon 6:00-7:15PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>华文中班</td><td class="p-3 sm:p-4 text-center">周四 Thurs 7:00-8:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">周五 Fri 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>华文大班</td><td class="p-3 sm:p-4 text-center">周一 Mon 6:00-7:15PM</td><td class="p-3 sm:p-4 text-center"><div>林老师</div><a href="https://forms.gle/TUtrYzc7NkSQ6HSTA" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>华文中班</td><td class="p-3 sm:p-4 text-center">周四 Thurs 7:00-8:30PM</td><td class="p-3 sm:p-4 text-center"><div>林老师</div><a href="https://forms.gle/TUtrYzc7NkSQ6HSTA" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="lower" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">国中三 F3<br>英文 Eng</td><td class="p-3 sm:p-4 text-center">周五 Fri 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center"><div>魏老师</div><a href="https://forms.gle/vXE5j4KjKTp65K619" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
 
               <!-- 高中 华文 BC F4 & F5 (5班) -->
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周一 Mon 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周三 Wed 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周四 Thurs 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">王老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周五 Fri 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">王老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周六 Sat 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">林老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周一 Mon 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center"><div>林老师</div><a href="https://forms.gle/XDanZCrmCC9Ggba39" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周三 Wed 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center"><div>林老师</div><a href="https://forms.gle/XDanZCrmCC9Ggba39" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周四 Thurs 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center"><div>王老师</div><a href="https://forms.gle/XDanZCrmCC9Ggba39" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周五 Fri 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center"><div>王老师</div><a href="https://forms.gle/XDanZCrmCC9Ggba39" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4 &amp; F5<br>华文 SPM</td><td class="p-3 sm:p-4 text-center">周六 Sat 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center"><div>林老师</div><a href="https://forms.gle/XDanZCrmCC9Ggba39" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
 
               <!-- 高中 英文 Eng F4 & F5 (2班) -->
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">高中 F4 &amp; F5<br>英文 English</td><td class="p-3 sm:p-4 text-center">周一 Mon 8:15-9:45PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">高中 F4 &amp; F5<br>英文 English</td><td class="p-3 sm:p-4 text-center">周三 Wed 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">高中 F4 &amp; F5<br>英文 English</td><td class="p-3 sm:p-4 text-center">周一 Mon 8:15-9:45PM</td><td class="p-3 sm:p-4 text-center"><div>魏老师</div><a href="https://forms.gle/wRHnsJZ22PAX2RvH6" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900 text-center">高中 F4 &amp; F5<br>英文 English</td><td class="p-3 sm:p-4 text-center">周三 Wed 8:00-9:30PM</td><td class="p-3 sm:p-4 text-center"><div>魏老师</div><a href="https://forms.gle/wRHnsJZ22PAX2RvH6" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
 
               <!-- 高中 生物 Biology (2班) -->
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F5<br>生物 Biology</td><td class="p-3 sm:p-4 text-center">周一 Mon 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
-              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4<br>生物 Biology</td><td class="p-3 sm:p-4 text-center">周二 Tue 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center">魏老师</td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F5<br>生物 Biology</td><td class="p-3 sm:p-4 text-center">周一 Mon 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center"><div>魏老师</div><a href="https://forms.gle/ju8p3QL7WnNkPf9T6" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
+              <tr data-group="upper" class="hover:bg-amber-50/40 transition"><td class="p-3 sm:p-4 font-bold text-slate-900" style="background-color: #e8fdfd; text-align: center;">高中 F4<br>生物 Biology</td><td class="p-3 sm:p-4 text-center">周二 Tue 5:30-7:00PM</td><td class="p-3 sm:p-4 text-center"><div>魏老师</div><a href="https://forms.gle/ju8p3QL7WnNkPf9T6" target="_blank" rel="noopener noreferrer" class="tt-enrol-btn"><i class="fas fa-pen-to-square"></i><span>报名</span></a></td></tr>
             </tbody>
           </table>
         </div>
@@ -1215,7 +1354,7 @@
           <div class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">执教老师 · 亲和力</div>
           <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Chloee 黄老师</h3>
           <p class="text-amber-700 font-medium text-sm">经验丰富 · 亲切友善 · 温柔耐心</p>
-          <p class="text-slate-600 text-sm leading-relaxed">教学经验丰富，待人亲切友善、温柔有耐心，善于循循善诱，让孩子在轻松温暖的氛围中建立学习自信。</p>
+          <p class="text-slate-600 text-sm leading-relaxed">善于循循善诱，将抽象知识点化繁为简，引导孩子在轻松温暖的课堂氛围中主动发问、建立学习自信。</p>
         </div>
       </div>
 
@@ -1229,7 +1368,7 @@
           <div class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">执教老师 · 负责任</div>
           <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Ms Wong 王老师</h3>
           <p class="text-amber-700 font-medium text-sm">拉曼大学中文系 · 经验丰富 · 热爱中文 · 尽责尽力</p>
-          <p class="text-slate-600 text-sm leading-relaxed">毕业于拉曼大学中文系，深耕中文教学、经验丰富，对教学尽责尽力，细致跟进每一位学生的学习进度，陪伴孩子稳步提升。</p>
+          <p class="text-slate-600 text-sm leading-relaxed">注重课堂条理与审题逻辑，细致跟进每位学生的作业与学习进度，及时查漏补缺，陪伴孩子稳步提分。</p>
         </div>
       </div>
 
@@ -1243,7 +1382,7 @@
           <div class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">执教老师 · 全能手</div>
           <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Ms Gui 魏老师</h3>
           <p class="text-amber-700 font-medium text-sm">SPM 9A 优秀生 · 热情洋溢 · 热爱英文 &amp; 生物</p>
-          <p class="text-slate-600 text-sm leading-relaxed">SPM 9A 优秀生，课堂热情洋溢，热爱英文与生物学科，真心喜欢教学并富有耐心，善于点燃学生的学习动力。</p>
+          <p class="text-slate-600 text-sm leading-relaxed">擅长将复杂概念化为生动易懂的图解与实例，耐心拆解答题关键词，帮助学生点燃学习动力并精准拿分。</p>
         </div>
       </div>
 
@@ -1257,7 +1396,7 @@
           <div class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">执教老师 · 高材生</div>
           <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Ms Ee 俞老师</h3>
           <p class="text-amber-700 font-medium text-sm">韩国大学工程系在读 · SPM 全 A 优秀生</p>
-          <p class="text-slate-600 text-sm leading-relaxed">SPM 全 A 优秀生，现就读于韩国大学工程系，热爱科学，善于用清晰逻辑带领学生轻松掌握理科思维。</p>
+          <p class="text-slate-600 text-sm leading-relaxed">热爱科学并注重由浅入深的推理引导，善于用清晰条理串联知识点，带领学生轻松建立扎实的理科思维。</p>
         </div>
       </div>
 
@@ -1271,7 +1410,7 @@
           <div class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">执教老师 · 批改师</div>
           <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Ms Ruby Cheok 石老师</h3>
           <p class="text-amber-700 font-medium text-sm">在校独中华文老师 · 独家作文批改团队核心成员</p>
-          <p class="text-slate-600 text-sm leading-relaxed">现任在校独中华文老师，教学与阅卷经验扎实；专注作文精批与润色，从字句规范、文章架构到立意点评层层把关，助力学生笔下生辉。</p>
+          <p class="text-slate-600 text-sm leading-relaxed">教学与阅卷实战经验扎实，专注作文精批与润色，从字句规范、文章架构到立意深度层层把关，助力学生笔下生辉。</p>
         </div>
       </div>
 
@@ -1285,7 +1424,7 @@
           <div class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">执教老师 · 华文专精</div>
           <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Ms Tan 陈老师</h3>
           <p class="text-amber-700 font-medium text-sm">新纪元大学汉语国际教育系 · 精通华文</p>
-          <p class="text-slate-600 text-sm leading-relaxed">毕业于新纪元大学汉语国际教育系，华文功底扎实、精通语文教学，充满热忱陪伴学生稳步成长。</p>
+          <p class="text-slate-600 text-sm leading-relaxed">语文功底扎实、讲解深入浅出，善于针对学生程度循序引导，充满热忱地陪伴孩子打牢基础、稳步成长。</p>
         </div>
       </div>
       </div>
@@ -1352,31 +1491,70 @@
               <span class="faq-num-badge">4</span>
               <span>有得试课吗？</span>
             </h4>
-            <p class="text-slate-600 text-sm mt-3 leading-relaxed faq-answer-body">有，填了报名表格后，每个科目都有两堂试课机会（一周一堂）。觉得适合才正式，对双方都好。</p>
+            <p class="text-slate-600 text-sm mt-3 leading-relaxed faq-answer-body">有，填了<button type="button" onclick="openEnrolModal()" class="font-bold text-amber-700 hover:text-amber-600 underline cursor-pointer mx-1">报名表格</button>后，每个科目都有两堂试课机会（一周一堂）。觉得适合才正式，对双方都好。</p>
           </div>
         </div>
       </div>
-    </section><section class="py-8 max-w-4xl mx-auto px-4 text-center">
+    </section><section class="py-8 max-w-4xl mx-auto px-4 text-center space-y-5">
             
-            <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-md space-y-4 hover-lift">
+            <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-md space-y-5 hover-lift">
               <h3 class="text-2xl font-bold">开启华文之旅</h3>
-              <a href="https://wa.me/60146023321" target="_blank" class="inline-flex items-center gap-2 bg-emerald-500 text-white font-bold px-8 py-3 rounded-xl shadow-lg lock-nowrap">
-                <i class="fab fa-whatsapp"></i>即刻 WhatsApp 预约
-              </a>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="openEnrolModal()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg lock-nowrap transition cursor-pointer">
+                  <i class="fas fa-pen-to-square"></i><span>填写报名表格</span>
+                </button>
+                <a href="https://wa.me/60146023321" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg lock-nowrap transition">
+                  <i class="fab fa-whatsapp"></i><span>即刻 WhatsApp 预约</span>
+                </a>
+              </div>
+              <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-center gap-3 text-xs">
+                <span class="text-slate-400">加入免费中文学习社区：</span>
+                <a href="https://t.me/spmbcteacher" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-full border border-slate-700 transition">
+                  <i class="fab fa-telegram text-cyan-400 text-sm"></i><span>林老师华文教学频道</span>
+                </a>
+                <a href="https://t.me/+5ASxlObMQnFjM2E1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-full border border-slate-700 transition">
+                  <i class="fab fa-telegram text-cyan-400 text-sm"></i><span>清风老师⚡中文学习群</span>
+                </a>
+              </div>
             </div>
           </section>
 
     <!-- 12. 页脚 -->
-    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm px-4 text-center sm:text-left relative z-10">
+    <footer class="bg-slate-900 text-slate-400 py-12 lma-footer-safe border-t border-slate-800 text-sm px-4 text-center sm:text-left relative z-10">
       
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
           <span class="text-white font-bold text-lg">Lim Mandarin Academy (LMA)</span>
           <p class="text-xs text-slate-500 mt-1">© 2027 Lim Mandarin Academy. 保留所有权利</p>
-        </div>
-        <div class="text-center sm:text-right">
-          <p class="text-xs text-slate-400">官方咨询专线 WhatsApp：014-6397564</p>
           <p class="text-xs text-slate-500 mt-0.5">以严谨体系成就学术高度，以人文情怀滋养学子心灵</p>
+        </div>
+        <div class="text-center sm:text-right space-y-3">
+          <div class="social-icon-bar" aria-label="社交媒体">
+            <a href="https://www.youtube.com/@LimWeiHan-SPMBC" target="_blank" rel="noopener noreferrer" class="social-icon-btn soc-yt" title="YouTube · 林老师华文教学" aria-label="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://t.me/spmbcteacher" target="_blank" rel="noopener noreferrer" class="social-icon-btn soc-tg" title="Telegram 频道 · 林老师华文教学" aria-label="Telegram Channel">
+              <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://www.instagram.com/bcteacher2025" target="_blank" rel="noopener noreferrer" class="social-icon-btn soc-ig" title="Instagram · @bcteacher2025" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/61576868296970" target="_blank" rel="noopener noreferrer" class="social-icon-btn soc-fb" title="Facebook Fans Page" aria-label="Facebook Fans Page">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.tiktok.com/@user77349362585624" target="_blank" rel="noopener noreferrer" class="social-icon-btn soc-tt" title="TikTok" aria-label="TikTok">
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://www.threads.net/@bcteacher2025" target="_blank" rel="noopener noreferrer" class="social-icon-btn soc-th" title="Threads · @bcteacher2025" aria-label="Threads">
+              <svg viewBox="0 0 192 192" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.195 47.292 9.643 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.19 18.963-18.944 18.392-42.691 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.552Zm-43.096 40.519c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.113 3.895-.169 5.79-.169 6.235 0 12.068.606 17.37 1.765-1.978 24.702-13.58 28.713-23.801 29.274Z"/></svg>
+            </a>
+          </div>
+          <p class="text-xs text-slate-400">
+            <a href="https://wa.me/60146397564" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition inline-flex items-center gap-1.5 underline">
+              <i class="fab fa-whatsapp text-emerald-400"></i>
+              <span>官方咨询专线 WhatsApp：014-6397564</span>
+            </a>
+          </p>
         </div>
       </div>
     </footer>
@@ -1494,7 +1672,7 @@
       '高中': 'Upper Sec',
       '1对1/2': '1-to-1 / 2',
       '六年级华语 & 科学 & 历史': 'Std 6 Chinese, Science & History',
-      '稳固基础 · 提前接轨中学语文与思维': 'Strong foundations for a smooth transition to secondary school',
+      '稳固基础 · 提前接轨中学': 'Strong foundations for a smooth transition to secondary school',
       'UASA 文章理解': 'UASA Reading Comprehension',
       '作文架构与语言润色': 'Essay Structure & Language Polishing',
       '科学：科学原理与答题': 'Science: Core Concepts & Answering Skills',
@@ -1508,14 +1686,14 @@
       '旗舰领航': 'FLAGSHIP',
       'SPM 冲刺': 'SPM Intensive',
       '国高中华文 & 英文 & 生物': 'Upper Sec Chinese, English & Biology (F4–F5)',
-      '全面对标 SPM 最新评卷准则 · 冲刺': 'Aligned with the latest SPM marking rubric for top grades',
+      '全面对标 SPM 最新评卷准则': 'Aligned with the latest SPM marking rubric',
       '应用文：格式、详情、规范': 'Practical Writing: Format & Precision',
       '命题作文：思辨模型与立意': 'Essay Writing: Critical Thinking & Depth',
       '理解文：理解、解题心法': 'Comprehension: Scoring Strategies',
       '考评采分点拆解：踩点得分': 'Marking Scheme Breakdown: Score Every Point',
       '抢先预留 SPM 席位': 'Reserve Your SPM Seat',
       '1v1 针对性教学': '1-to-1 Personalised Coaching',
-      '一对一弱项诊断 · 专属进阶教学方案': 'Diagnostic assessment & tailored study roadmap',
+      '一对一弱项诊断': 'One-to-one weakness diagnosis',
       '精准诊断学生痛点': 'Targeted Weakness Diagnosis',
       '弹性协商上课时间': 'Flexible Scheduling',
       '适合短时间冲刺': 'Ideal for Intensive Boost',
@@ -1529,7 +1707,7 @@
       '📘 高中 F4 & F5 (9)': '📘 Form 4–5 (9)',
       '课程项目': 'Subject / Level',
       '上课时段': 'Schedule',
-      '老师/备注': 'Teacher / Note',
+      '老师 / 报名': 'Teacher / Enrol',
       '六年级 Std 6': 'Std 6',
       '华语理解': 'Chinese Comprehension',
       '科学': 'Science',
@@ -1588,28 +1766,28 @@
       '执教老师 · 亲和力': 'Teacher · Warm & Supportive',
       'Chloee 黄老师': 'Ms Chloee (Wong)',
       '经验丰富 · 亲切友善 · 温柔耐心': 'Experienced · Warm · Gentle & Patient',
-      '教学经验丰富，待人亲切友善、温柔有耐心，善于循循善诱，让孩子在轻松温暖的氛围中建立学习自信。': 'Experienced and deeply approachable, guiding students with warmth and patience to build confidence in a welcoming environment.',
+      '善于循循善诱，将抽象知识点化繁为简，引导孩子在轻松温暖的课堂氛围中主动发问、建立学习自信。': 'Skilled at step-by-step guidance, breaking down tricky concepts so students feel comfortable asking questions and building real confidence.',
       '执教老师 · 负责任': 'Teacher · Dedicated',
       'Ms Wong 王老师': 'Ms Wong',
       '拉曼大学中文系 · 经验丰富 · 热爱中文 · 尽责尽力': 'UTAR Chinese Studies · Experienced · Passionate & Dedicated',
-      '毕业于拉曼大学中文系，深耕中文教学、经验丰富，对教学尽责尽力，细致跟进每一位学生的学习进度，陪伴孩子稳步提升。': 'UTAR Chinese Studies graduate with rich teaching experience, dedicated to closely tracking each student’s progress for steady improvement.',
+      '注重课堂条理与审题逻辑，细致跟进每位学生的作业与学习进度，及时查漏补缺，陪伴孩子稳步提分。': 'Focuses on structured thinking and exam clarity, closely tracking homework and progress to help each student close gaps steadily.',
       '执教老师 · 全能手': 'Teacher · Versatile',
       'Ms Gui 魏老师': 'Ms Gui',
       'SPM 9A 优秀生 · 热情洋溢 · 热爱英文 & 生物': 'SPM 9A Top Scorer · Enthusiastic · English & Biology',
-      'SPM 9A 优秀生，课堂热情洋溢，热爱英文与生物学科，真心喜欢教学并富有耐心，善于点燃学生的学习动力。': 'SPM 9A achiever with boundless classroom energy, passionate about English and Biology, and patient in sparking students’ motivation.',
+      '擅长将复杂概念化为生动易懂的图解与实例，耐心拆解答题关键词，帮助学生点燃学习动力并精准拿分。': 'Turns complex concepts into clear visuals and relatable examples, patiently breaking down exam keywords to spark motivation and boost scores.',
       '执教老师 · 高材生': 'Teacher · Top Scholar',
       'Ms Ee 俞老师': 'Ms Ee',
       '韩国大学工程系在读 · SPM 全 A 优秀生': 'Engineering Undergraduate (Korea) · Straight-A SPM Scorer',
-      'SPM 全 A 优秀生，现就读于韩国大学工程系，热爱科学，善于用清晰逻辑带领学生轻松掌握理科思维。': 'Straight-A SPM scholar currently pursuing Engineering in South Korea; passionate about Science and teaching through clear logical thinking.',
+      '热爱科学并注重由浅入深的推理引导，善于用清晰条理串联知识点，带领学生轻松建立扎实的理科思维。': 'Passionate about Science, guiding students step by step with clear reasoning so they connect concepts effortlessly and build strong scientific thinking.',
       '执教老师 · 批改师': 'Teacher · Essay Marker',
       '石老师': 'Ms Ruby Cheok',
       'Ms Ruby Cheok 石老师': 'Ms Ruby Cheok',
       '在校独中华文老师 · 独家作文批改团队核心成员': 'CIS School Chinese Teacher · Core Essay Marking Team',
-      '现任在校独中华文老师，教学与阅卷经验扎实；专注作文精批与润色，从字句规范、文章架构到立意点评层层把关，助力学生笔下生辉。': 'Current Chinese Independent School teacher with strong marking expertise, refining student essays across expression, structure, and depth.',
+      '教学与阅卷实战经验扎实，专注作文精批与润色，从字句规范、文章架构到立意深度层层把关，助力学生笔下生辉。': 'Brings hands-on classroom and marking expertise, refining student essays across phrasing, structure, and depth so every piece shines.',
       '执教老师 · 华文专精': 'Teacher · Chinese Specialist',
       'Ms Tan 陈老师': 'Ms Tan',
       '新纪元大学汉语国际教育系 · 精通华文': 'New Era University College (TCSOL) · Chinese Specialist',
-      '毕业于新纪元大学汉语国际教育系，华文功底扎实、精通语文教学，充满热忱陪伴学生稳步成长。': 'Graduate in Teaching Chinese to Speakers of Other Languages at New Era University College, dedicated to helping students thrive in Mandarin.',
+      '语文功底扎实、讲解深入浅出，善于针对学生程度循序引导，充满热忱地陪伴孩子打牢基础、稳步成长。': 'Combines strong linguistic grounding with clear, approachable explanations, adapting to each learner’s pace to build lasting confidence.',
       '常见问题': 'Frequently Asked Questions',
       '透明规范的教务安排，让在线学习毫无后顾之忧。': 'Clear, transparent policies for worry-free online learning.',
       '初中华文的大班与中班有什么区别？（F1 & F3 有而已）': 'What is the difference between Lower Sec Large and Small-Medium Chinese classes? (F1 & F3 only)',
@@ -1629,13 +1807,36 @@
       '报名后，课件如何索取？': 'How do we receive lesson materials after enrolling?',
       '上课信息 & 课件链接会在报名 & 加进群后发出。课件可以下载 & 打印。不方便打印者，亦可线上看。': 'Class links and study notes are shared once you enrol and join the class group. Notes can be downloaded, printed, or viewed online.',
       '有得试课吗？': 'Are trial classes available?',
-      '有，填了报名表格后，每个科目都有两堂试课机会（一周一堂）。觉得适合才正式，对双方都好。': 'Yes! After submitting the enrolment form, every subject includes 2 trial lessons (1 per week) so you can confirm it is the right fit.',
+      '有，填了': 'Yes! After submitting the ',
+      '报名表格': 'enrolment form',
+      '后，每个科目都有两堂试课机会（一周一堂）。觉得适合才正式，对双方都好。': ', every subject includes 2 trial lessons (1 per week) so you can confirm it is the right fit.',
       '开启华文之旅': 'Begin Your Chinese Journey',
+      '填写报名表格': 'Fill Enrolment Form',
       '即刻 WhatsApp 预约': 'Book via WhatsApp Now',
+      '加入免费中文学习社区：': 'Join our free Chinese learning community:',
+      '林老师华文教学频道': 'Teacher Lim Telegram Channel',
+      '清风老师⚡中文学习群': 'Chinese Study Group (Telegram)',
       '© 2027 Lim Mandarin Academy. 保留所有权利': '© 2027 Lim Mandarin Academy. All rights reserved.',
       '官方咨询专线 WhatsApp：014-6397564': 'Official WhatsApp Enquiry: 014-6397564',
       '以严谨体系成就学术高度，以人文情怀滋养学子心灵': 'Achieving academic excellence through rigour, nurturing young minds with warmth.',
-      '咨询': 'Chat'
+      '咨询': 'Chat',
+      '2027 课程在线报名通道': '2027 Online Enrolment Forms',
+      '请选择对应年级与科目填写 Google 报名表（每科皆含两堂试课机会）': 'Select your level & subject to open the Google Form (2 trial lessons included per subject)',
+      '高中 SPM（Form 4 & 5）': 'Upper Secondary SPM (Form 4 & 5)',
+      '国中初中（Form 1 – 3）': 'Lower Secondary (Form 1 – 3)',
+      '独中（Junior 1）': 'Chinese Independent School (Junior 1)',
+      '小学（Std 6）': 'Primary School (Std 6)',
+      '高中华文 SPM BC': 'SPM Chinese (BC)',
+      '高中生物 SPM Biology': 'SPM Biology',
+      '高中英文 SPM English': 'SPM English',
+      '国初中华文 F1-F3 BC': 'Form 1–3 Chinese (BC)',
+      '国初中英文 F1-F3 English': 'Form 1–3 English',
+      '国中一科学 F1 Science': 'Form 1 Science',
+      '独中初一 华文补习 Mandarin': 'CIS Junior 1 Mandarin',
+      '小学补习 | 华语 | 科学 | 历史': 'Primary Tuition | Chinese · Science · History',
+      '去填表 →': 'Open Form →',
+      '还不确定该报哪一班？': 'Not sure which class fits best?',
+      '直接 WhatsApp 咨询林老师': 'Chat with Mr Lim on WhatsApp'
     };
 
     const originalTextNodes = [];
@@ -1643,7 +1844,7 @@
     function captureTextNodes() {
       if (nodesCaptured) return;
       nodesCaptured = true;
-      const roots = [document.getElementById('main-content-zone'), document.querySelector('a[href*="wa.me"][class*="fixed"]')];
+      const roots = [document.getElementById('main-content-zone'), document.getElementById('enrol-modal'), document.querySelector('a[href*="wa.me"][class*="fixed"]')];
       roots.forEach(root => {
         if (!root) return;
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -1818,7 +2019,26 @@
       renderLightbox();
     };
 
+    window.openEnrolModal = function () {
+      const modal = document.getElementById('enrol-modal');
+      if (!modal) return;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeEnrolModal = function () {
+      const modal = document.getElementById('enrol-modal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
     document.addEventListener('keydown', (e) => {
+      const enrolModal = document.getElementById('enrol-modal');
+      if (enrolModal && enrolModal.classList.contains('open') && e.key === 'Escape') {
+        closeEnrolModal();
+        return;
+      }
       const modal = document.getElementById('image-lightbox');
       if (!modal || modal.style.display !== 'flex') return;
       if (e.key === 'Escape') closeLightbox();
@@ -1894,6 +2114,84 @@
       } catch (e) {}
     });
   </script>
+
+  <!-- 分类报名表弹窗（方案 A） -->
+  <div id="enrol-modal" class="enrol-modal-backdrop" onclick="if (event.target === this) closeEnrolModal()" role="dialog" aria-modal="true" aria-labelledby="enrol-modal-title">
+    <div class="enrol-modal-card p-6 sm:p-8 relative">
+      <button type="button" onclick="closeEnrolModal()" aria-label="关闭" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="mb-6 pr-8">
+        <span class="text-xs font-semibold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full uppercase tracking-wider">Enrolment</span>
+        <h3 id="enrol-modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">2027 课程在线报名通道</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">请选择对应年级与科目填写 Google 报名表（每科皆含两堂试课机会）</p>
+      </div>
+
+      <div class="space-y-5">
+        <div>
+          <span class="enrol-group-title">高中 SPM（Form 4 &amp; 5）</span>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <a href="https://forms.gle/XDanZCrmCC9Ggba39" target="_blank" rel="noopener noreferrer" class="enrol-form-item">
+              <span>高中华文 SPM BC</span>
+              <span class="enrol-form-tag">去填表 →</span>
+            </a>
+            <a href="https://forms.gle/ju8p3QL7WnNkPf9T6" target="_blank" rel="noopener noreferrer" class="enrol-form-item">
+              <span>高中生物 SPM Biology</span>
+              <span class="enrol-form-tag">去填表 →</span>
+            </a>
+            <a href="https://forms.gle/wRHnsJZ22PAX2RvH6" target="_blank" rel="noopener noreferrer" class="enrol-form-item">
+              <span>高中英文 SPM English</span>
+              <span class="enrol-form-tag">去填表 →</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <span class="enrol-group-title">国中初中（Form 1 – 3）</span>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <a href="https://forms.gle/TUtrYzc7NkSQ6HSTA" target="_blank" rel="noopener noreferrer" class="enrol-form-item">
+              <span>国初中华文 F1-F3 BC</span>
+              <span class="enrol-form-tag">去填表 →</span>
+            </a>
+            <a href="https://forms.gle/vXE5j4KjKTp65K619" target="_blank" rel="noopener noreferrer" class="enrol-form-item">
+              <span>国初中英文 F1-F3 English</span>
+              <span class="enrol-form-tag">去填表 →</span>
+            </a>
+            <a href="https://forms.gle/j7hVmTMSKt7PsBDT6" target="_blank" rel="noopener noreferrer" class="enrol-form-item">
+              <span>国中一科学 F1 Science</span>
+              <span class="enrol-form-tag">去填表 →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <span class="enrol-group-title">独中（Junior 1）</span>
+            <a href="https://forms.gle/Rg9wMuhSKZaENzpYA" target="_blank" rel="noopener noreferrer" class="enrol-form-item">
+              <span>独中初一 华文补习 Mandarin</span>
+              <span class="enrol-form-tag">去填表 →</span>
+            </a>
+          </div>
+          <div>
+            <span class="enrol-group-title">小学（Std 6）</span>
+            <a href="https://forms.gle/XxEF3R4WCDTPhpet8" target="_blank" rel="noopener noreferrer" class="enrol-form-item">
+              <span>小学补习 | 华语 | 科学 | 历史</span>
+              <span class="enrol-form-tag">去填表 →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <span>还不确定该报哪一班？</span>
+        <a href="https://wa.me/60146023321?text=你好林老师，我想咨询2027年课程与报名详情" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-xl transition">
+          <i class="fab fa-whatsapp text-sm"></i>
+          <span>直接 WhatsApp 咨询林老师</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- 学员好评截图放大灯箱 -->
   <div id="image-lightbox" onclick="if (event.target === this) closeLightbox()" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2, 6, 23, 0.88); align-items: center; justify-content: center; padding: 1rem;">
