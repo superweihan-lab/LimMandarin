@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-title-zh="教学日志 | 林老师华文补习 Lim Mandarin Academy" data-title-en="Teaching Log | Lim Mandarin Academy">
-<head>
+<html lang="zh-CN" data-title-zh="教学日志 | 林老师华文补习 Lim Mandarin Academy" data-title-en="Teaching Log | Lim Mandarin Academy" style="--fs: 1;"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>教学日志 | 林老师华文补习 Lim Mandarin Academy</title>
@@ -49,7 +48,7 @@
       <div class="header-actions">
         <a href="https://wa.me/60146023321?text=你好，我想咨询2027年LMA全线上课程详情" target="_blank" class="btn-enrol">
           <i class="fab fa-whatsapp"></i>
-          <span data-en="Enrol">报名</span>
+          <span data-en="Enrol" class="">报名</span>
         </a>
         <button onclick="toggleMobileMenu()" class="btn-menu" aria-label="菜单">
           <i class="fas fa-bars"></i>
@@ -81,7 +80,7 @@
         <p class="hero-subtitle" data-en="Classroom notes, exam insights, and heartfelt reflections from Mr Lim and the LMA teaching team. Our first essays are currently being prepared.">
           记录每一堂课的启发、每一次考情变化的观察，以及陪伴学子成长的点滴心得。首批教学日志正在整理中，很快与大家见面。
         </p>
-        <div style="margin-top:18px;">
+        <div style="margin-top:18px;" class="">
           <a href="more.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#b45309;background:#fff;border:1px solid #fde68a;padding:7px 16px;border-radius:9999px;">
             <i class="fas fa-arrow-left"></i>
             <span data-en="Back to More">返回「其他内容」</span>
@@ -100,7 +99,13 @@
       </div>
 
       <!-- 预留文章卡片框架（日后直接替换为正式文章卡片即可） -->
-      <div class="log-list" aria-label="Upcoming teaching log slots">
+      <div class="log-list" aria-label="Upcoming teaching log slots"><article class="log-card" style="background: rgb(255, 255, 255); border: 1px solid rgb(226, 232, 240); border-radius: 18px; padding: 24px; box-shadow: rgba(15, 23, 42, 0.05) 0px 4px 16px; margin-bottom: 18px;">
+          
+          <div class="log-meta" style="font-size:12px;font-weight:700;color:#b45309;margin-bottom:6px;" data-en="Classroom Notes · 2026-12-18">课堂札记 · 2026-12-18</div>
+          <h3 class="log-title" style="font-size:20px;font-weight:800;color:#0f172a;margin-bottom:10px;" data-en="华语作文来咯！">华语作文来咯！</h3>
+          <div class="log-text" style="font-size:15px;line-height:1.8;color:#334155;white-space:pre-line;" data-en="An interesting class">有趣的一堂课</div>
+          
+        </article>
         <article class="log-card skeleton">
           <div class="log-meta" data-en="Upcoming · Classroom Notes">预告 · 课堂札记</div>
           <div class="log-title" data-en="How to Turn Passive Reading into Active Recall">把“看懂了”变成“考得出来”：课堂复习四步法</div>
@@ -139,14 +144,13 @@
   <button id="lang-toggle-btn" onclick="toggleLanguage()" class="float-lang" title="Switch Language / 切换语言">
     <i class="fas fa-globe" style="color:#fbbf24;font-size:15px;"></i>
     <span id="lang-toggle-label">EN</span>
-  </button>
-
-  <!-- 右下角悬浮 WhatsApp 咨询 -->
-  <a href="https://wa.me/60146023321?text=你好林老师，我想咨询2027年华文补习课程" target="_blank" class="float-wa">
+  </button><a href="https://wa.me/60146023321?text=你好林老师，我想咨询2027年华文补习课程" target="_blank" class="float-wa">
     <i class="fab fa-whatsapp" style="font-size:22px;"></i>
     <span class="wa-text" data-en="Chat">咨询</span>
   </a>
 
+  <!-- 右下角悬浮 WhatsApp 咨询 -->
+  
+
   <script src="assets/lma-sub.js"></script>
-</body>
-</html>
+</body></html>
